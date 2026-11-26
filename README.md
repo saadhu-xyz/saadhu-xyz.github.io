@@ -71,6 +71,21 @@ curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash
 curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --no-startup
 ```
 
+Two flags of its own install a build other than the newest prod release, from
+the build list (`builds.json` on the `builds` release of anton-releases; see
+`plan/FEATURE-release-channels.md` in the anton repo):
+
+```sh
+curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --dev
+curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --version v1.8.7-dev.3
+```
+
+`--dev` takes the newest build of either channel, which is what an install on
+the dev channel is offered; `--version` takes exactly that build. Installing a
+dev build sets the install's channel to dev, so `anton --update` keeps offering
+them. They need `jq` or `python3`. The download page does not show either: dev
+builds are for testing, not for the site.
+
 There is no Gatekeeper story here — nothing on Linux is signed, quarantined or
 blocked. This exists for the ordinary reason: one line beats "download, verify,
 untar, read the README, run the installer".
