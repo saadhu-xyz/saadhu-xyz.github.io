@@ -252,16 +252,26 @@ open /Applications/Anton.app</code></pre>
             systemd <b>user</b> unit for each. It asks once whether Anton should start at boot, then
             finishes with your dashboard links, admin token and pairing QR.
           </p>
+
+          <p class="install-option"><b>Desktop</b> — the server, plus Anton in a window of its own with an app-menu entry</p>
           <div class="code-block is-wrap">
             <button class="copy" data-copy>Copy</button>
-            <pre><code>curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash</code></pre>
+            <pre><code>curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --desktop</code></pre>
           </div>
+
+          <p class="install-option"><b>Headless</b> — the server only, for a box you reach over SSH</p>
+          <div class="code-block is-wrap">
+            <button class="copy" data-copy>Copy</button>
+            <pre><code>curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --headless</code></pre>
+          </div>
+
           <p class="card-note">
-            It's a plain shell script — <a href="./install-linux-script.html">read it first</a> if you'd rather.
+            Leave the flag off and it picks for you: the window comes along when you run it on the
+            desktop, not over SSH. It's a plain shell script — <a href="./install-linux-script.html">read it first</a> if you'd rather.
           </p>
 
           <details class="card-more">
-            <summary>Start at boot, upgrades and the tarball</summary>
+            <summary>Start at boot, upgrades and the tarballs</summary>
             <p>
               Saying yes to start at boot also runs <code>loginctl enable-linger</code> — without it,
               user services stop when you log out, which on a headless box is exactly when you need
@@ -272,8 +282,14 @@ open /Applications/Anton.app</code></pre>
               <pre><code>systemctl --user status anton anton-ticketing anton-impl-server
 journalctl --user -u anton -f</code></pre>
             </div>
+            <p>
+              The window shows the server on the same machine and needs WebKitGTK 4.1 and GTK 3 — the
+              installer says which package to add if either is missing. It is its own download, so a
+              headless server never carries it.
+            </p>
             <div class="btn-row">
-              <a class="btn btn-ghost" data-dl="linux-amd64">Download the tarball →</a>
+              <a class="btn btn-ghost" data-dl="linux-amd64">Server tarball →</a>
+              <a class="btn btn-ghost" data-dl="linux-desktop-amd64">Desktop window tarball →</a>
             </div>
           </details>
         </article>

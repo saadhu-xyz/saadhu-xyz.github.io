@@ -31,6 +31,7 @@ const PLATFORM_OF = {
   "macos-arm64":  "macos-arm64",
   "macos-x86_64": "macos-intel",
   "linux-amd64":  "linux-x86",
+  "linux-desktop-amd64": "linux-desktop-x86",
   // Legacy grouped labels, kept so older markup keeps working. "server" maps to
   // Linux because that is the only server artifact this page links directly.
   "mobile":       "android",

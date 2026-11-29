@@ -26,7 +26,7 @@ No build step, no dependencies:
 | `styles.css`, `app.js` | its styles and download wiring |
 | `releases.json` | the release manifest, refreshed by `packaging/release.sh` |
 | `install.sh` | the macOS installer |
-| `install-linux.sh` | the Linux CLI installer |
+| `install-linux.sh` | the Linux installer: the server, and on a desktop its window |
 | `install-script.html`, `install-linux-script.html` | "read it before you run it" pages |
 | `script-viewer.css`, `script-viewer.js` | shared by those two pages |
 
@@ -68,10 +68,20 @@ Served at <https://saadhu-xyz.github.io/install-linux.sh> and run as:
 
 ```sh
 curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash
-curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --no-startup
+curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --desktop
+curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --headless --no-startup
 ```
 
-Two flags of its own install a build other than the newest prod release, from
+The page offers it two ways, **Desktop** and **Headless**. `--desktop` also
+installs the desktop window — Anton in a window of its own, with an app-menu
+entry — from the `linux-desktop-x86` tarball; `--headless` installs the server
+alone. With neither, the window comes when the script runs in a graphical
+session (`$WAYLAND_DISPLAY` or `$DISPLAY` is set) or is already installed, so
+re-running the plain line upgrades whatever is there and a headless box reached
+over SSH never gets a GUI. Those two and the two below are the script's own; every other flag
+goes to the server's installer.
+
+Two more install a build other than the newest prod release, from
 the build list (`builds.json` on the `builds` release of anton-releases; see
 `plan/FEATURE-release-channels.md` in the anton repo):
 
@@ -84,7 +94,8 @@ curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --version 
 the dev channel is offered; `--version` takes exactly that build. Installing a
 dev build sets the install's channel to dev, so `anton --update` keeps offering
 them. They need `jq` or `python3`. The download page does not show either: dev
-builds are for testing, not for the site.
+builds are for testing, not for the site. With the window, it is the one that
+build's release carries.
 
 There is no Gatekeeper story here — nothing on Linux is signed, quarantined or
 blocked. This exists for the ordinary reason: one line beats "download, verify,
@@ -95,7 +106,9 @@ reads `releases.json`, downloads the `linux-x86` tarball, verifies the published
 SHA256, unpacks it, and runs the `install-anton.sh` that ships inside — which is
 where the install steps actually live, in the anton repo at
 `packaging/linux/cli-template/install-anton.sh`, versioned with the build they
-install. Flags after `--` are passed straight through to it.
+install. With the window, it does the same for `install-anton-desktop.sh` from
+`packaging/linux/desktop-template/`. Flags after `--`, other than `--desktop` and
+`--headless`, are passed straight through to the server's installer.
 
 That installer puts the four binaries in `~/.local/share/anton/bin` with the three
 services linked into `~/.local/bin`, installs the Claude Code plugin, writes systemd
