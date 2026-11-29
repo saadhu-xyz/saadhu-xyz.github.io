@@ -205,6 +205,9 @@ code {
 /* Sits under a card's code block: the "read it first" aside, small and quiet so
    the command above it stays the thing the eye lands on. */
 .card-note { color: var(--text-mut); font-size: .82rem; margin: 10px 0 16px; }
+/* A labelled choice of install line within one card (Linux: desktop or headless). */
+.install-option { color: var(--text-dim); font-size: .88rem; margin: 16px 0 8px; }
+.install-option b { color: var(--text); }
 .your-os-badge {
   display: inline-block; font-family: var(--mono); font-size: .68rem; letter-spacing: .5px;
   color: #05210f; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle;

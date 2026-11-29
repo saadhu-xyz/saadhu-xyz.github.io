@@ -3,11 +3,17 @@
 #
 #   curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash
 #
-# Flags are passed straight through to the installer inside the tarball:
+# Two of its own flags pick whether the desktop window comes too — Anton in a
+# window of its own, with an app-menu entry, a separate download from the server:
 #
-#   curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --no-startup
+#   --desktop    the server and the window
+#   --headless   the server only
 #
-# Two flags of its own install something other than the newest prod release
+# With neither, the window comes when this runs in a graphical session
+# ($WAYLAND_DISPLAY or $DISPLAY), or is already installed and so is upgraded;
+# over SSH to a headless box it does not.
+#
+# Two more install something other than the newest prod release
 # (plan/FEATURE-release-channels.md in the anton repo):
 #
 #   --dev              the newest build of either channel, dev or prod — what an
@@ -16,14 +22,21 @@
 #
 # Both read the build list, which needs jq or python3. Installing a dev build
 # (or passing --dev) also sets the install's channel to dev, so
-# `anton --update` keeps offering dev builds.
+# `anton --update` keeps offering dev builds. The window, when it comes, is the
+# one that build's release carries.
+#
+# Every other flag is passed straight through to the server's installer inside
+# the tarball:
+#
+#   curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --headless --no-startup
 #
 # ---------------------------------------------------------------------------
 # What it does NOT do
 #
 # It does not install anything itself. It reads the published manifest, fetches
 # the tarball for this machine, checks it against the SHA256 the manifest
-# names, unpacks it, and runs the `install-anton.sh` that ships inside.
+# names, unpacks it, and runs the `install-anton.sh` that ships inside — and
+# the same for the desktop window's tarball and its `install-anton-desktop.sh`.
 #
 # That delegation is the whole design, and it is the same one the macOS
 # installer uses. The install steps — laying down the binaries, the Claude Code
@@ -162,27 +175,102 @@ set_dev_channel() {
     note "channel set to dev: anton --update offers dev builds too (anton --channel prod to stop)"
 }
 
+# pick_companion <builds.json> <key> <its version> <other key> — prints
+# "url sha256 version" for the other key's artifact in the newest build whose
+# <key> artifact is that version: the desktop window that went out beside the
+# server picked by pick_build. Nothing when that build carries none.
+pick_companion() {
+  local file="$1" key="$2" version="$3" other="$4"
+  if command -v jq >/dev/null 2>&1; then
+    jq -r --arg k "$key" --arg v "$version" --arg o "$other" '
+      def order: capture("^v(?<a>[0-9]+)\\.(?<b>[0-9]+)\\.(?<c>[0-9]+)(-dev\\.(?<n>[0-9]+))?$")
+        | [(.a|tonumber), (.b|tonumber), (.c|tonumber), (if .n then 0 else 1 end), ((.n // "0")|tonumber)];
+      [(.prod // [])[], (.dev // [])[]]
+      | map(select((.version | type) == "string"
+                   and (.version | test("^v[0-9]+\\.[0-9]+\\.[0-9]+(-dev\\.[1-9][0-9]*)?$"))
+                   and .artifacts[$k].version == $v))
+      | sort_by(.version | order) | last // empty
+      | .artifacts[$o] // empty
+      | select((.url | type) == "string" and (.sha256 | type) == "string")
+      | "\(.url) \(.sha256) \(.version // "")"' "$file" 2>/dev/null || true
+    return 0
+  fi
+  python3 - "$file" "$key" "$version" "$other" <<'PY' 2>/dev/null || true
+import json, re, sys
+data = json.load(open(sys.argv[1])); key, version, other = sys.argv[2], sys.argv[3], sys.argv[4]
+pat = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-dev\.([1-9]\d*))?$")
+def order(v):
+    a, b, c, n = pat.match(v).groups()
+    return (int(a), int(b), int(c), 0 if n else 1, int(n or 0))
+builds = [m for m in data.get("prod", []) + data.get("dev", [])
+          if isinstance(m, dict) and isinstance(m.get("version"), str) and pat.match(m["version"])
+          and (m.get("artifacts", {}).get(key) or {}).get("version") == version]
+if builds:
+    a = max(builds, key=lambda m: order(m["version"])).get("artifacts", {}).get(other)
+    if isinstance(a, dict) and isinstance(a.get("url"), str) and isinstance(a.get("sha256"), str):
+        print(a["url"], a["sha256"], a.get("version") or "")
+PY
+}
+
+# fetch_verified <url> <sha256 or empty> <dest> — downloads it and checks the
+# SHA256. Prints nothing on stdout; dies on any failure.
+fetch_verified() {
+  local url="$1" sha="$2" dest="$3"
+  info "Downloading ${url##*/}"
+  curl -fL --progress-bar "$url" -o "$dest" ||
+    die "download failed: $url"
+
+  # Nothing about this download is signed, so the checksum is the only
+  # integrity check standing between the release and your $HOME. A mismatch is
+  # fatal rather than a warning.
+  if [[ -n "$sha" ]]; then
+    info "Verifying checksum"
+    local got
+    got="$(sha256sum "$dest" | awk '{print $1}')"
+    [[ "$got" == "$sha" ]] || die "checksum mismatch — refusing to install.
+    expected $sha
+    got      $got"
+    note "sha256 ok"
+  else
+    note "no sha256 is published for ${url##*/} — skipping verification"
+  fi
+}
+
+# unpack_installer <tarball> <dir> <installer name> — prints the installer's path.
+unpack_installer() {
+  local tarball="$1" dir="$2" name="$3" installer
+  mkdir -p "$dir"
+  tar -xzf "$tarball" -C "$dir" || die "could not unpack ${tarball##*/}"
+  installer="$(find "$dir" -maxdepth 2 -name "$name" -type f | head -1)"
+  [[ -n "$installer" ]] ||
+    die "${tarball##*/} carries no $name. Unpack it yourself and follow its README."
+  printf '%s\n' "$installer"
+}
+
 main() {
   trap cleanup EXIT
 
-  # This script's own flags are taken out; the rest go to the installer.
-  local want_dev=0 want_version="" pass=()
+  # This script's own flags are taken out; the rest go to the server installer.
+  local want_dev=0 want_version="" desktop="auto" pass=()
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --dev)     want_dev=1; shift ;;
-      --version) [[ -n "${2:-}" ]] || die "--version needs a build, e.g. --version v1.8.7-dev.3"
-                 want_version="$2"; shift 2 ;;
-      *)         pass+=("$1"); shift ;;
+      --dev)      want_dev=1; shift ;;
+      --version)  [[ -n "${2:-}" ]] || die "--version needs a build, e.g. --version v1.8.7-dev.3"
+                  want_version="$2"; shift 2 ;;
+      --desktop)  desktop="yes"; shift ;;
+      --headless) desktop="no"; shift ;;
+      *)          pass+=("$1"); shift ;;
     esac
   done
   [[ "$want_dev" -eq 0 || -z "$want_version" ]] || die "--dev and --version pick a build each; pass one"
 
   require_linux
 
-  local key="linux-x86"
+  local key="linux-x86" desktop_key="linux-desktop-x86"
   WORK="$(mktemp -d "${TMPDIR:-/tmp}/anton-install.XXXXXX")"
 
-  local url sha version
+  # The server and, beside it, the window from the same build.
+  local url sha version durl="" dsha="" dversion=""
   if [[ "$want_dev" -eq 1 || -n "$want_version" ]]; then
     command -v jq >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1 ||
       die "--dev and --version read the build list, which needs jq or python3."
@@ -196,6 +284,7 @@ main() {
     rebuilt only the app has no $key build of its own."
       die "the build list has no $key build."
     fi
+    read -r durl dsha dversion <<<"$(pick_companion "$WORK/builds.json" "$key" "$version" "$desktop_key")" || true
   else
     info "Reading the release manifest"
     curl -fsSL "$MANIFEST_URL" -o "$WORK/releases.json" ||
@@ -203,39 +292,34 @@ main() {
     url="$(manifest_field "$WORK/releases.json" "$key" url)"
     sha="$(manifest_field "$WORK/releases.json" "$key" sha256)"
     version="$(manifest_field "$WORK/releases.json" "$key" version)"
+    durl="$(manifest_field "$WORK/releases.json" "$desktop_key" url)"
+    dsha="$(manifest_field "$WORK/releases.json" "$desktop_key" sha256)"
+    dversion="$(manifest_field "$WORK/releases.json" "$desktop_key" version)"
   fi
   [[ -n "$url" ]] || die "the manifest publishes no build for $key yet."
-  note "$key · ${version:-unknown version}"
 
-  info "Downloading ${url##*/}"
-  curl -fL --progress-bar "$url" -o "$WORK/anton.tar.gz" ||
-    die "download failed: $url"
-
-  # Nothing about this download is signed, so the checksum is the only
-  # integrity check standing between the release and your $HOME. A mismatch is
-  # fatal rather than a warning.
-  if [[ -n "$sha" ]]; then
-    info "Verifying checksum"
-    local got
-    got="$(sha256sum "$WORK/anton.tar.gz" | awk '{print $1}')"
-    [[ "$got" == "$sha" ]] || die "checksum mismatch — refusing to install.
-    expected $sha
-    got      $got"
-    note "sha256 ok"
-  else
-    note "the manifest publishes no sha256 for $key — skipping verification"
+  # Decided before anything is installed, so an explicit --desktop that cannot
+  # be honoured stops here rather than after the server is in.
+  if [[ "$desktop" == "auto" ]]; then
+    if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] \
+       || [[ -x "${XDG_DATA_HOME:-$HOME/.local/share}/anton-desktop/anton-desktop" ]]; then
+      desktop="yes"
+    else
+      desktop="no"
+    fi
+    if [[ "$desktop" == "yes" && -z "${durl:-}" ]]; then
+      note "no desktop window is published for this build — installing the server only"
+      desktop="unpublished"
+    fi
+  elif [[ "$desktop" == "yes" && -z "${durl:-}" ]]; then
+    die "no desktop window is published for this build yet — re-run with --headless for the server alone."
   fi
 
+  note "$key · ${version:-unknown version}"
+  fetch_verified "$url" "$sha" "$WORK/anton.tar.gz"
   info "Unpacking"
-  tar -xzf "$WORK/anton.tar.gz" -C "$WORK" ||
-    die "could not unpack the tarball"
-
   local installer
-  installer="$(find "$WORK" -maxdepth 2 -name install-anton.sh -type f | head -1)"
-  [[ -n "$installer" ]] ||
-    die "this tarball carries no install-anton.sh.
-    Unpack it yourself and follow its README:
-    $url"
+  installer="$(unpack_installer "$WORK/anton.tar.gz" "$WORK/server" install-anton.sh)"
 
   # stdin is redirected because this script is usually itself being read from a
   # pipe: a child that read stdin would eat the bytes of the script still to
@@ -246,6 +330,18 @@ main() {
 
   if [[ "$want_dev" -eq 1 || "$version" == *-dev.* ]]; then
     set_dev_channel
+  fi
+
+  if [[ "$desktop" == "yes" ]]; then
+    echo
+    note "$desktop_key · ${dversion:-unknown version}"
+    fetch_verified "$durl" "$dsha" "$WORK/anton-desktop.tar.gz"
+    info "Unpacking"
+    installer="$(unpack_installer "$WORK/anton-desktop.tar.gz" "$WORK/desktop" install-anton-desktop.sh)"
+    info "Installing the desktop window"
+    bash "$installer" </dev/null
+  elif [[ "$desktop" == "no" ]]; then
+    note "Headless install: no desktop window. To add one on a desktop, re-run with --desktop."
   fi
 }
 
