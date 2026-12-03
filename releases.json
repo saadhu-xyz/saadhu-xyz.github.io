@@ -1,34 +1,34 @@
 {
   "schema": 1,
-  "version": "v1.8.7",
-  "published_at": "2026-11-30T03:19:43Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.8.7",
+  "version": "v1.8.8",
+  "published_at": "2026-12-03T04:40:46Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.8.8",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.8.7",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.7/anton.apk",
-      "sha256": "44142dbdce6e66ff90e9aa389d3f25e1c85754a2792d4dc8cdc16817e7ce7dd2",
-      "size": 129370843
+      "version": "v1.8.8",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/anton.apk",
+      "sha256": "7e54d531405ff0f8c58049a1b246a61911409380f6bd1a29f9227d5e3386d359",
+      "size": 129601491
     },
     "linux-x86": {
-      "version": "v1.8.7",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.7/anton-linux-amd64.tar.gz",
-      "sha256": "38528479bf3bd9c5a30a462a42f99387dbd0bbe3be4753ce6a5b065e7b08c21e",
-      "size": 32782481
+      "version": "v1.8.8",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/anton-linux-amd64.tar.gz",
+      "sha256": "f49f14a7731272729bec90020ce3cb0be4da7a69c3e3b48a4a2971203dcd81d6",
+      "size": 32909563
     },
     "macos-arm64": {
-      "version": "v1.8.7",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.7/Anton-arm64.dmg",
-      "sha256": "2728ae62f7e3a9657cfe85bd7d31cce4071b5dc3c23786b647aba0e1bff05e6d",
-      "size": 33116340
+      "version": "v1.8.8",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/Anton-arm64.dmg",
+      "sha256": "487339d32a86de157b11c44d6a8655e93d0ace2a31d07473057660cd431800a3",
+      "size": 33234331
     },
     "macos-intel": {
-      "version": "v1.8.7",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.7/Anton-x86_64.dmg",
-      "sha256": "b3ac07097b594fc637f4e6179e0bf5badba4ada74ff95bd35d4619b63b8d9159",
-      "size": 35793225
+      "version": "v1.8.8",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/Anton-x86_64.dmg",
+      "sha256": "60f1451527c55981c70c743f708bac1772159f64510b777692d79c8b088b2084",
+      "size": 35908287
     },
     "ios": {
       "version": "v1.8.1",
