@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "v1.8.8",
-  "published_at": "2026-12-03T04:40:46Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.8.8",
+  "version": "v1.9.0",
+  "published_at": "2026-12-04T16:29:37Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.9.0",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.8.8",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/anton.apk",
-      "sha256": "7e54d531405ff0f8c58049a1b246a61911409380f6bd1a29f9227d5e3386d359",
-      "size": 129601491
+      "version": "v1.9.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.9.0/anton.apk",
+      "sha256": "ef2c5cc7b4803588e2046aae03fe095707fbd1aa1b2c99663ba00f65a568262e",
+      "size": 129963623
     },
     "linux-x86": {
-      "version": "v1.8.8",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.8.8/anton-linux-amd64.tar.gz",
-      "sha256": "f49f14a7731272729bec90020ce3cb0be4da7a69c3e3b48a4a2971203dcd81d6",
-      "size": 32909563
+      "version": "v1.9.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.9.0/anton-linux-amd64.tar.gz",
+      "sha256": "0ad2ecddcb860d3905919c2839d56acf8eea1376f381c5c9c7e7b26f5fee9754",
+      "size": 30632443
     },
     "macos-arm64": {
       "version": "v1.8.8",
@@ -37,6 +37,12 @@
       "size": 33368553,
       "build": "202610111739",
       "export_method": "testflight"
+    },
+    "linux-desktop-x86": {
+      "version": "v1.9.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.9.0/anton-desktop-linux-amd64.tar.gz",
+      "sha256": "e9188ce15ef782da7d2a8f6a1c0db90876b7ff90b7c641c8e642cec2e8b3f7ab",
+      "size": 2720005
     }
   }
 }
