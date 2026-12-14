@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "v1.10.0",
-  "published_at": "2026-12-14T17:08:10Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.0",
+  "version": "v1.10.1",
+  "published_at": "2026-12-14T21:15:32Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.1",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.10.0",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.0/anton.apk",
-      "sha256": "3ac159f71bc646760aaf3384f2ebd282f4fa14019632a6b2208f0e2bbfeef1e1",
-      "size": 131161579
+      "version": "v1.10.1",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.1/anton.apk",
+      "sha256": "10e3091d213194eb074cca59ac8b36f1366b5bd13acb47f8a7d39d5cd40e242a",
+      "size": 131441035
     },
     "linux-x86": {
-      "version": "v1.10.0",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.0/anton-linux-amd64.tar.gz",
-      "sha256": "2d438356d24fa57ed33388850b29625db9a639fa4763a57b482d23af37ff83cd",
-      "size": 30698753
+      "version": "v1.10.1",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.1/anton-linux-amd64.tar.gz",
+      "sha256": "1fc050f1fb919bc405064d350987c0dec1b67072ca6dd704a494e5f810c34225",
+      "size": 30740928
     },
     "macos-arm64": {
       "version": "v1.10.0",
@@ -39,10 +39,10 @@
       "export_method": "testflight"
     },
     "linux-desktop-x86": {
-      "version": "v1.10.0",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.0/anton-desktop-linux-amd64.tar.gz",
-      "sha256": "b71790e3a9080e7b890c65609e12babfdf10e4cb2d4a8403ff3110c7f913e01f",
-      "size": 2503926
+      "version": "v1.10.1",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.1/anton-desktop-linux-amd64.tar.gz",
+      "sha256": "36ed63dd407c28f8546ccd0398a4308cd13bf1caf4a797f6e5c8404f302786da",
+      "size": 2508501
     }
   }
 }
