@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "v1.10.0",
-  "published_at": "2026-12-14T15:53:17Z",
+  "published_at": "2026-12-14T17:08:10Z",
   "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.0",
   "min_client_version": "",
   "min_worker_version": "",
@@ -31,11 +31,11 @@
       "size": 34533966
     },
     "ios": {
-      "version": "v1.9.0",
+      "version": "v1.10.0",
       "url": "https://testflight.apple.com/join/347ewB39",
-      "sha256": "c8468d5143e3180a01d1ed14310a7d02c69f06a2d9b8777248ed8339c36c4a7b",
-      "size": 33551304,
-      "build": "202612041911",
+      "sha256": "6e5544ba40b34a6aa0f15934597f6b692d88463d992adec0d8151c31cbe67924",
+      "size": 33765245,
+      "build": "202612141701",
       "export_method": "testflight"
     },
     "linux-desktop-x86": {
