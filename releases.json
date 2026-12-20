@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "v1.10.2",
-  "published_at": "2026-12-20T00:34:16Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.2",
+  "version": "v1.10.3",
+  "published_at": "2026-12-20T03:56:47Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.3",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
@@ -13,10 +13,10 @@
       "size": 131785151
     },
     "linux-x86": {
-      "version": "v1.10.2",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.2/anton-linux-amd64.tar.gz",
-      "sha256": "2230d676dc2dc667a3ec8d3ba633ea20ecb6f7ed48da73826bfcfb3f74136153",
-      "size": 30774615
+      "version": "v1.10.3",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.3/anton-linux-amd64.tar.gz",
+      "sha256": "910909eb9d4b5be806ef8245f9cf2f9bfab2bede901674eb74d42afa8c78619e",
+      "size": 30772440
     },
     "macos-arm64": {
       "version": "v1.10.2",
