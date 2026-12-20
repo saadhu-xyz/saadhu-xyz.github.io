@@ -339,6 +339,9 @@ code {
    the card doesn't lift on hover under someone reading or selecting in it. */
 .server-cards .card-desc { flex: 0 0 auto; }
 .server-cards .card:hover { transform: none; }
+.worker-cards { grid-template-columns: 1fr; margin-top: 20px; }
+.worker-steps { color: var(--text-dim); font-size: .9rem; margin: 4px 0 12px 18px; padding: 0; }
+.worker-steps li { margin: 4px 0; }
 .card-more { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
 .card-more summary {
   cursor: pointer; color: var(--accent-2); font-size: .9rem; font-weight: 600;

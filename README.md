@@ -102,13 +102,17 @@ blocked. This exists for the ordinary reason: one line beats "download, verify,
 untar, read the README, run the installer".
 
 It follows the same delegation as the macOS script, and for the same reason. It
-reads `releases.json`, downloads the `linux-x86` tarball, verifies the published
+reads `releases.json`, downloads the tarball for the machine's CPU (`linux-x86` or
+`linux-arm64`), verifies the published
 SHA256, unpacks it, and runs the `install-anton.sh` that ships inside — which is
 where the install steps actually live, in the anton repo at
 `packaging/linux/cli-template/install-anton.sh`, versioned with the build they
 install. With the window, it does the same for `install-anton-desktop.sh` from
 `packaging/linux/desktop-template/`. Flags after `--`, other than `--desktop` and
-`--headless`, are passed straight through to the server's installer.
+`--headless`, are passed straight through to the server's installer. One of
+them, `--worker-only --ticketing <host>`, installs only a worker for the Anton
+on another machine (the page's Worker card); it never brings the window, and
+neither does an ARM machine, as the window is built for x86-64 only.
 
 That installer puts the four binaries in `~/.local/share/anton/bin` with the three
 services linked into `~/.local/bin`, installs the Claude Code plugin, writes systemd
