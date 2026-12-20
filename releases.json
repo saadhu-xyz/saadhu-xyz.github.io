@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "v1.10.1",
-  "published_at": "2026-12-14T21:56:00Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.1",
+  "version": "v1.10.2",
+  "published_at": "2026-12-20T00:20:55Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.2",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.10.1",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.1/anton.apk",
-      "sha256": "10e3091d213194eb074cca59ac8b36f1366b5bd13acb47f8a7d39d5cd40e242a",
-      "size": 131441035
+      "version": "v1.10.2",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.2/anton.apk",
+      "sha256": "cb5aff66276c0972c69b2304254a1f69053de7f97ca3fd7b9b2d358d851a172f",
+      "size": 131785151
     },
     "linux-x86": {
-      "version": "v1.10.1",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.1/anton-linux-amd64.tar.gz",
-      "sha256": "1fc050f1fb919bc405064d350987c0dec1b67072ca6dd704a494e5f810c34225",
-      "size": 30740928
+      "version": "v1.10.2",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.2/anton-linux-amd64.tar.gz",
+      "sha256": "2230d676dc2dc667a3ec8d3ba633ea20ecb6f7ed48da73826bfcfb3f74136153",
+      "size": 30774615
     },
     "macos-arm64": {
       "version": "v1.10.1",
