@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "version": "v1.10.3",
-  "published_at": "2026-12-20T04:15:37Z",
+  "published_at": "2026-12-20T05:43:13Z",
   "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.10.3",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.10.2",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.2/anton.apk",
-      "sha256": "cb5aff66276c0972c69b2304254a1f69053de7f97ca3fd7b9b2d358d851a172f",
+      "version": "v1.10.3",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.10.3/anton.apk",
+      "sha256": "320c79d15a5947e45bfab40d6499648f48dc596206aa39c2c3be14b5b58baf06",
       "size": 131785151
     },
     "linux-x86": {
