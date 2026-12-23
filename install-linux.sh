@@ -30,6 +30,13 @@
 #
 #   curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --headless --no-startup
 #
+# Among them --worker-only, for only a worker on another machine (a Raspberry
+# Pi, say) working for the Anton on a home box. It never brings the window:
+#
+#   curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --worker-only --ticketing <home box>
+#
+# It takes the tarball for this machine's CPU: x86-64 or 64-bit ARM.
+#
 # ---------------------------------------------------------------------------
 # What it does NOT do
 #
@@ -86,8 +93,12 @@ require_linux() {
     die "do not run this as root — Anton installs into your own \$HOME."
 
   local machine; machine="$(uname -m)"
-  [[ "$machine" == "x86_64" ]] ||
-    die "unsupported architecture: $machine (only x86-64 is published)"
+  case "$machine" in
+    x86_64|aarch64) ;;
+    armv7l|armv6l) die "this is a 32-bit ARM system ($machine); Anton is published for 64-bit ARM.
+    On a Raspberry Pi 4 or 5, install the 64-bit Raspberry Pi OS." ;;
+    *) die "unsupported architecture: $machine (x86-64 and 64-bit ARM are published)" ;;
+  esac
 
   local missing=()
   for tool in curl tar sha256sum; do
@@ -251,7 +262,7 @@ main() {
   trap cleanup EXIT
 
   # This script's own flags are taken out; the rest go to the server installer.
-  local want_dev=0 want_version="" desktop="auto" pass=()
+  local want_dev=0 want_version="" desktop="auto" worker=0 pass=()
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --dev)      want_dev=1; shift ;;
@@ -259,14 +270,34 @@ main() {
                   want_version="$2"; shift 2 ;;
       --desktop)  desktop="yes"; shift ;;
       --headless) desktop="no"; shift ;;
+      # A worker has no server on its machine for a window to show.
+      --worker-only) worker=1; pass+=("$1"); shift ;;
+      --full)     worker=-1; pass+=("$1"); shift ;;
       *)          pass+=("$1"); shift ;;
     esac
   done
   [[ "$want_dev" -eq 0 || -z "$want_version" ]] || die "--dev and --version pick a build each; pass one"
 
   require_linux
+  # Re-running it on a worker-only install keeps it one (install-anton.sh reads
+  # the same file), so no window either, unless --full makes it whole.
+  if [[ "$worker" -eq 0 && "$(cat "${ANTON_INSTALL_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/anton}/INSTALL_MODE" 2>/dev/null || true)" == worker ]]; then
+    worker=1
+  fi
+  if [[ "$worker" -eq 1 ]]; then
+    [[ "$desktop" != "yes" ]] || die "--desktop and --worker-only: a worker has no server on its machine for a window to show."
+    desktop="no"
+  fi
 
+  # The window is built for x86-64 only.
   local key="linux-x86" desktop_key="linux-desktop-x86"
+  if [[ "$(uname -m)" == "aarch64" ]]; then
+    key="linux-arm64"
+    if [[ "$desktop" == "yes" ]]; then
+      die "the desktop window is published for x86-64 only — re-run with --headless for the server alone."
+    fi
+    [[ "$desktop" == "no" ]] || desktop="unpublished"
+  fi
   WORK="$(mktemp -d "${TMPDIR:-/tmp}/anton-install.XXXXXX")"
 
   # The server and, beside it, the window from the same build.
@@ -340,7 +371,7 @@ main() {
     installer="$(unpack_installer "$WORK/anton-desktop.tar.gz" "$WORK/desktop" install-anton-desktop.sh)"
     info "Installing the desktop window"
     bash "$installer" </dev/null
-  elif [[ "$desktop" == "no" ]]; then
+  elif [[ "$desktop" == "no" && "$worker" -ne 1 ]]; then
     note "Headless install: no desktop window. To add one on a desktop, re-run with --desktop."
   fi
 }

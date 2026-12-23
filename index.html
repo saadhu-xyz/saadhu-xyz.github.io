@@ -243,7 +243,7 @@ open /Applications/Anton.app</code></pre>
             <div class="card-icon">🐧</div>
             <div>
               <h4>Linux</h4>
-              <span class="card-meta">x86-64 · systemd user units · <span data-ver="linux-amd64"></span></span>
+              <span class="card-meta">x86-64 or ARM · systemd user units · <span data-ver="linux-amd64"></span></span>
             </div>
           </div>
           <p class="card-desc">
@@ -288,8 +288,62 @@ journalctl --user -u anton -f</code></pre>
               headless server never carries it.
             </p>
             <div class="btn-row">
-              <a class="btn btn-ghost" data-dl="linux-amd64">Server tarball →</a>
+              <a class="btn btn-ghost" data-dl="linux-amd64">Server tarball (x86-64) →</a>
+              <a class="btn btn-ghost" data-dl="linux-arm64">Server tarball (ARM) →</a>
               <a class="btn btn-ghost" data-dl="linux-desktop-amd64">Desktop window tarball →</a>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- WORKER: only the worker, on another machine, for an Anton already running. -->
+      <h3 class="group-title" id="worker"><span class="group-tag">Worker</span> Add a worker on another machine</h3>
+      <div class="cards server-cards worker-cards">
+        <article class="card" data-platform="worker">
+          <div class="card-top">
+            <div class="card-icon">⚙️</div>
+            <div>
+              <h4>Worker only</h4>
+              <span class="card-meta">Linux · x86-64 or ARM (Raspberry Pi 4/5) · <span data-ver="linux-amd64"></span></span>
+            </div>
+          </div>
+          <p class="card-desc">
+            A worker takes tickets from your queue, runs Claude Code on them, and opens the pull
+            requests. Your Anton already runs one; add more on a Raspberry Pi or a spare laptop and
+            they share the queue. It installs only the worker, pointed at your Anton over
+            Tailscale, and it can use a <b>different Claude account</b> — whatever
+            <code>claude</code> is signed in on that machine.
+          </p>
+          <div class="code-block is-wrap">
+            <button class="copy" data-copy>Copy</button>
+            <pre><code>curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --worker-only --ticketing <span class="c-dim">&lt;your Anton machine's Tailscale name&gt;</span></code></pre>
+          </div>
+          <ol class="worker-steps">
+            <li>It shows the certificate your Anton machine serves. Check it matches
+              <code>anton-ticketing --print-cert-fingerprint</code> there.</li>
+            <li>The worker starts and prints its own fingerprint. In the app, open
+              <b>Settings › Workers</b> and approve it if they match.</li>
+            <li>Its card then lists what's left — add its key to GitHub, sign in to
+              <code>gh</code> and <code>claude</code> — and ticks each off as you do it.</li>
+          </ol>
+          <p class="card-note">
+            Each project's tests run on the worker, so install what they need there, or use
+            <b>Projects…</b> on its card to keep it to lighter ones. A Raspberry Pi needs the
+            64-bit OS. Update it with <code>anton --update</code>.
+          </p>
+          <details class="card-more">
+            <summary>Without a terminal to confirm at</summary>
+            <p>
+              Pass the fingerprint from <code>anton-ticketing --print-cert-fingerprint</code> yourself,
+              and the installer checks the machine really serves it:
+            </p>
+            <div class="code-block is-wrap">
+              <button class="copy" data-copy>Copy</button>
+              <pre><code>curl -fsSL https://saadhu-xyz.github.io/install-linux.sh | bash -s -- --worker-only --ticketing <span class="c-dim">&lt;machine&gt;</span> --cert-sha256 <span class="c-dim">&lt;fingerprint&gt;</span></code></pre>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-ghost" data-dl="linux-arm64">ARM tarball →</a>
+              <a class="btn btn-ghost" data-dl="linux-amd64">x86-64 tarball →</a>
             </div>
           </details>
         </article>
