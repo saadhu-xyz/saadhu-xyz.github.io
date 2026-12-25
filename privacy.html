@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage metrics and privacy — Anton</title>
+  <meta name="description" content="Exactly what Anton's opt-in usage metrics send, what is never sent, how long it is kept, who can see it, and how to turn it off or delete it." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">Anton</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sent">What's sent</a>
+        <a href="#never">Never sent</a>
+        <a href="#kept">How long it's kept</a>
+        <a href="#off">Turning it off</a>
+      </nav>
+      <a class="btn btn-ghost nav-cta" href="./#download">Get Anton</a>
+    </div>
+  </header>
+
+  <section class="section doc" id="top">
+    <div class="wrap doc-wrap">
+      <span class="kicker">Privacy</span>
+      <h1>Usage metrics</h1>
+      <p class="lead">
+        Anton runs on your own machine and keeps your work there. If you choose to, your Anton
+        server sends the Anton team <b>one small report a day</b>: which features were used, on
+        which version, and whether anything broke. It holds counts and yes/no answers, never
+        your code, prompts or names. It's <b>off until you say yes</b>, and you can change
+        your mind at any time.
+      </p>
+
+      <div class="doc-facts">
+        <div><b>Opt-in</b><span>Nothing is counted or sent until you choose Share.</span></div>
+        <div><b>Counts only</b><span>Every field is a number, a yes/no, or a word from a fixed list.</span></div>
+        <div><b>90 days</b><span>Raw reports are deleted about 90 days after the day they cover.</span></div>
+        <div><b>Yours to delete</b><span>One control removes everything your install sent.</span></div>
+      </div>
+
+      <!-- ============ ASKED ============ -->
+      <h2 id="asked">How you're asked</h2>
+      <p>
+        Anton asks once: at the end of setup on a new install, or in a banner the first time you
+        open the app after updating. <b>Share</b> is the highlighted answer and <b>No thanks</b>
+        sits right beside it. Closing the question or never answering counts as no. Nothing is
+        counted before a yes.
+      </p>
+      <p>
+        On a server with no app open, nobody is asked, so sharing stays off unless you run
+        <code>anton --metrics on</code>.
+      </p>
+
+      <!-- ============ SENT ============ -->
+      <h2 id="sent">What's sent</h2>
+      <p>
+        One report per day, for the day before (in UTC), at most 4 KB. Your server checks every
+        report against a fixed list of fields before it sends it, and the Anton team's server checks
+        it again and refuses anything else. This is the whole list.
+      </p>
+
+      <div class="doc-table">
+        <table>
+          <thead><tr><th>Group</th><th>Fields</th><th>What they are</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Report</td>
+              <td><code>schema</code>, <code>install_id</code>, <code>day</code></td>
+              <td>The format's version; a random ID made only for these reports (see <a href="#id">below</a>); the date counted.</td>
+            </tr>
+            <tr>
+              <td>Build</td>
+              <td><code>version</code>, <code>channel</code>, <code>os</code>, <code>arch</code>, <code>install_kind</code></td>
+              <td>A published version such as <code>v1.12.0</code>; <code>prod</code> or <code>dev</code>; <code>macos</code> or <code>linux</code>; <code>arm64</code> or <code>x86_64</code>; <code>mac-app</code>, <code>linux-cli</code> or <code>linux-desktop</code>.</td>
+            </tr>
+            <tr>
+              <td>Apps used</td>
+              <td><code>android</code>, <code>ios</code>, <code>web</code>, <code>desktop</code></td>
+              <td>How many of your paired devices of each kind used the server that day. No device names or IDs.</td>
+            </tr>
+            <tr>
+              <td>Sessions</td>
+              <td><code>planning</code>, <code>build</code>, <code>ticket</code>, <code>autonomous</code>, <code>run</code>, <code>handoff</code></td>
+              <td>Planning, build and ticket sessions started; autonomous ticket runs; commands run from the Run tab; hand-offs to the computer.</td>
+            </tr>
+            <tr>
+              <td>AI</td>
+              <td><code>claude</code>, <code>opencode</code>, <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>other</code></td>
+              <td>AI sessions by tool, and by model family only. Run-tab commands and autonomous runs aren't counted here.</td>
+            </tr>
+            <tr>
+              <td>Work</td>
+              <td><code>tickets_created</code>, <code>tickets_done</code>, <code>tickets_failed</code>, <code>builds_run</code>, <code>builds_failed</code>, <code>projects_cloned</code>, <code>projects_created</code></td>
+              <td>Counts.</td>
+            </tr>
+            <tr>
+              <td>Features</td>
+              <td><code>direct_connect</code>, <code>tailscale_https</code>, <code>setup_steps_done</code>, <code>setup_finished</code></td>
+              <td>Whether those features are on, and how many setup steps are done.</td>
+            </tr>
+            <tr>
+              <td>Sizes</td>
+              <td><code>projects</code>, <code>devices</code></td>
+              <td>Ranges, never exact numbers: projects <code>0</code>, <code>1-5</code>, <code>6-20</code>, <code>21+</code>; paired devices <code>0</code>, <code>1</code>, <code>2-3</code>, <code>4+</code>.</td>
+            </tr>
+            <tr>
+              <td>Health</td>
+              <td><code>starts</code>, <code>unclean_restarts</code>, <code>update_attempts</code>, <code>update_failures</code>, <code>relay_errors</code>, <code>direct_failures</code></td>
+              <td>Server starts, crashes, updates tried and failed, and connection errors. Counts only, no error messages.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="doc-example">
+        <summary>A whole report, as sent</summary>
+<pre><code>{
+  "schema": 1,
+  "install_id": "NnznJ0iqTKgdtcGiZfK9HQ",
+  "day": "2026-12-22",
+  "build": { "version": "v1.12.0", "channel": "prod", "os": "linux", "arch": "x86_64", "install_kind": "linux-cli" },
+  "clients": { "android": 1, "ios": 0, "web": 2, "desktop": 0 },
+  "sessions": { "planning": 3, "build": 5, "ticket": 1, "autonomous": 2, "run": 4, "handoff": 0 },
+  "providers": { "claude": 9, "opencode": 1, "opus": 4, "sonnet": 5, "haiku": 0, "other": 1 },
+  "work": { "tickets_created": 3, "tickets_done": 2, "tickets_failed": 1, "builds_run": 4,
+            "builds_failed": 1, "projects_cloned": 0, "projects_created": 1 },
+  "features": { "direct_connect": true, "tailscale_https": false, "setup_steps_done": 4, "setup_finished": true },
+  "buckets": { "projects": "1-5", "devices": "1" },
+  "health": { "starts": 2, "unclean_restarts": 0, "update_attempts": 1, "update_failures": 0,
+              "relay_errors": 0, "direct_failures": 0 }
+}</code></pre>
+      </details>
+
+      <p>
+        <b>You can see your own report.</b> In the app, <b>Settings › Privacy › See what's sent</b>
+        shows today's counts so far and the last report sent, field by field and as the exact JSON.
+        On the server, <code>anton --metrics show</code> prints today's report so far.
+      </p>
+
+      <p>
+        <b>When you turn sharing off</b>, your server sends one last note saying so: the format's
+        version (<code>schema</code>), your install ID, the day, and the word <code>off</code>. It lets the team count how many
+        people stop sharing. It's kept for about 90 days, like a report.
+      </p>
+
+      <!-- ============ NEVER ============ -->
+      <h2 id="never">Never sent</h2>
+      <ul class="doc-never">
+        <li>Your code, diffs, commands or their output</li>
+        <li>Prompts, chat or session transcripts, or anything an AI wrote</li>
+        <li>Project, folder, file or branch names, and paths</li>
+        <li>Ticket titles or text</li>
+        <li>Your name, email address or GitHub account</li>
+        <li>Host names, Tailscale names, and IP or LAN addresses</li>
+        <li>Device names or IDs, and the keys your devices pair with</li>
+        <li>Exact model names, error messages, or the time of day anything happened</li>
+      </ul>
+
+      <!-- ============ ID ============ -->
+      <h2 id="id">The install ID</h2>
+      <p>
+        Each Anton server makes a random 128-bit ID the first time you choose Share. It's used for
+        nothing else: it isn't your relay pairing, any device's ID, or derived from anything about
+        you or your machine. It lets a day's report replace an earlier copy of the same day, lets the
+        team see how long installs keep being used, and lets you delete what your install sent.
+        Deleting your data also throws the ID away; a new one is made if you share again, so later
+        reports can't be linked to earlier ones.
+      </p>
+
+      <!-- ============ KEPT ============ -->
+      <h2 id="kept">Where it goes and how long it's kept</h2>
+      <ul>
+        <li>
+          Reports go over HTTPS to the Anton team's server on Google Firebase (Cloud Functions and
+          Firestore). It's its own function, in the same Firebase project as the relay that
+          delivers your notifications, and it never links a report to your relay pairing.
+        </li>
+        <li>
+          <b>Raw reports</b>, the first and last day each install ID reported, and "turned off"
+          notes are <b>deleted automatically about 90 days after the day they cover</b> (Firestore
+          removes expired data within a day or so of its expiry).
+        </li>
+        <li>
+          <b>Your IP address is not stored.</b> It's used only in memory to limit how many reports
+          one address can send an hour; the request logs that would record it are switched off for
+          this service, and the reports themselves don't contain it.
+        </li>
+        <li>
+          Each morning the reports are added up into <b>daily totals across all installs</b>, with no
+          install IDs in them. A day, or a release channel, with fewer than 5 installs reporting is
+          left out entirely, and versions, platforms and sizes used by fewer than 5 installs are
+          grouped together as "other", so a rare combination can't single out one install. Within a
+          group of 5 or more, a total can still be small, such as "1 install used opencode",
+          without saying which. The totals are kept.
+        </li>
+      </ul>
+
+      <h2 id="who">Who can see it</h2>
+      <p>
+        Only the Anton team, through a dashboard that needs a Google sign-in on an allowed list. It
+        reads the daily totals only. Raw reports can't be read from any page or app. None of it is
+        ever sold or shared with anyone else.
+      </p>
+      <p>
+        It's used to see how many installs are active and on which versions, which features are used,
+        where setup gets stuck, and whether a release is breaking something, such as updates failing
+        on Linux.
+      </p>
+
+      <!-- ============ OFF ============ -->
+      <h2 id="off">Turning it off, or deleting your data</h2>
+      <div class="doc-table">
+        <table>
+          <thead><tr><th>To</th><th>In the app</th><th>On the server</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Stop sharing</td>
+              <td><b>Settings › Privacy</b>, turn off <b>Share usage metrics with the Anton team</b></td>
+              <td><code>anton --metrics off</code></td>
+            </tr>
+            <tr>
+              <td>See whether it's on</td>
+              <td><b>Settings › Privacy</b></td>
+              <td><code>anton --metrics status</code></td>
+            </tr>
+            <tr>
+              <td>Delete everything sent</td>
+              <td><b>Settings › Privacy › Delete all collected usage data</b></td>
+              <td><code>anton --metrics delete</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Turning sharing off stops counting at once and deletes the counts waiting on your machine.
+        <b>Delete all collected usage data</b> also asks the Anton team's server to remove every
+        report your install ID sent, and throws the ID away. If sharing has been turned off for the
+        whole machine (below), the app doesn't show this control: use
+        <code>anton --metrics delete</code> instead.
+      </p>
+      <p>
+        <b>Off for a whole machine or company:</b> set <code>ANTON_METRICS=off</code>, or
+        <code>DO_NOT_TRACK=1</code>, in the server's environment. Sharing is then off whatever was
+        chosen, the question isn't asked, and Settings shows why.
+        Builds you compile yourself never send anything.
+      </p>
+
+      <h2 id="contact">Questions and requests</h2>
+      <p>
+        For anything about this data, including a request to see or delete what your install sent
+        if you can't run the commands above, email
+        <a href="mailto:saadhu.xyz@gmail.com">saadhu.xyz@gmail.com</a>. For a deletion, include
+        your install ID, shown in <b>Settings › Privacy › See what's sent</b> or by
+        <code>anton --metrics show</code>.
+      </p>
+
+      <h2 id="changes">Changes to this page</h2>
+      <p>
+        If the report ever gains a field, its <code>schema</code> number goes up, this page is
+        updated first, and the release notes say so. Nothing new is sent without that.
+      </p>
+      <p class="doc-updated">Last updated: <time datetime="2026-12-23">23 December 2026</time></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-bottom">
+      <span>Self-hosted. Your keys, your machine, your data.</span>
+      <span><a href="./">Anton</a> · <a href="./getting-started.html">Getting started</a> · Privacy</span>
+    </div>
+  </footer>
+</body>
+</html>

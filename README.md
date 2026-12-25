@@ -21,6 +21,7 @@ No build step, no dependencies:
 | File | What |
 |---|---|
 | `index.html` | the landing page |
+| `privacy.html` | what the opt-in usage metrics send, keep and let you delete; keep it in step with `pkg/usagemetrics` in the anton repo |
 | `getting-started.html`, `guide.js` | the onboarding guide, in macOS and Linux tabs (`#macos`, `#linux`) |
 | `img/guide/` | the guide's illustrations — drawn mockups, to be replaced by screenshots |
 | `styles.css`, `app.js` | its styles and download wiring |
