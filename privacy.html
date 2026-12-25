@@ -178,27 +178,16 @@
       <h2 id="kept">Where it goes and how long it's kept</h2>
       <ul>
         <li>
-          Reports go over HTTPS to the Anton team's server on Google Firebase (Cloud Functions and
-          Firestore). It's its own function, in the same Firebase project as the relay that
-          delivers your notifications, and it never links a report to your relay pairing.
+          Reports go over HTTPS to the Anton team's server on Google Cloud, and it never links a
+          report to your identifiable device.
         </li>
         <li>
           <b>Raw reports</b>, the first and last day each install ID reported, and "turned off"
-          notes are <b>deleted automatically about 90 days after the day they cover</b> (Firestore
-          removes expired data within a day or so of its expiry).
+          notes are <b>deleted automatically about 90 days after the day they cover</b>.
         </li>
         <li>
-          <b>Your IP address is not stored.</b> It's used only in memory to limit how many reports
-          one address can send an hour; the request logs that would record it are switched off for
-          this service, and the reports themselves don't contain it.
-        </li>
-        <li>
-          Each morning the reports are added up into <b>daily totals across all installs</b>, with no
-          install IDs in them. A day, or a release channel, with fewer than 5 installs reporting is
-          left out entirely, and versions, platforms and sizes used by fewer than 5 installs are
-          grouped together as "other", so a rare combination can't single out one install. Within a
-          group of 5 or more, a total can still be small, such as "1 install used opencode",
-          without saying which. The totals are kept.
+          <b>Your IP address is not stored.</b> It may be used only to limit the number of requests
+          from a particular device.
         </li>
       </ul>
 
