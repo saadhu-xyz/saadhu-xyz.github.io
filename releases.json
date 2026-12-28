@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "version": "v1.11.1",
-  "published_at": "2026-12-26T00:37:49Z",
-  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.11.1",
+  "version": "v1.12.0",
+  "published_at": "2026-12-28T04:59:40Z",
+  "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.12.0",
   "min_client_version": "",
   "min_worker_version": "",
   "artifacts": {
     "android": {
-      "version": "v1.11.1",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.11.1/anton.apk",
-      "sha256": "3d82d537fc17ec9a6bcf7bd20bea6b269dcfa7f78868054f400777e75e223ee0",
-      "size": 134923337
+      "version": "v1.12.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.0/anton.apk",
+      "sha256": "4f10737b1cf36c6304412832b8afde72de6f16dfce59f4adb00279cc24bea264",
+      "size": 136431230
     },
     "linux-x86": {
-      "version": "v1.11.1",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.11.1/anton-linux-amd64.tar.gz",
-      "sha256": "1a9b3a12aebbeba757db3a1226b1ff1f7398989c5518404a35b88c23549966a1",
-      "size": 31063107
+      "version": "v1.12.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.0/anton-linux-amd64.tar.gz",
+      "sha256": "cea60923a3e140098002c2a310317fc4d6b901c4fe728967aee411d3a3624194",
+      "size": 33892264
     },
     "macos-arm64": {
       "version": "v1.11.1",
@@ -45,10 +45,10 @@
       "size": 2511125
     },
     "linux-arm64": {
-      "version": "v1.11.1",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.11.1/anton-linux-arm64.tar.gz",
-      "sha256": "8c8e7e062eb78e7119cfb25c209abc501e3b44c1b155c6dd1f914b00c82a6bf1",
-      "size": 29081897
+      "version": "v1.12.0",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.0/anton-linux-arm64.tar.gz",
+      "sha256": "4df9b5ce9607e1c489fedce1773538ed9351b75b7155e61c4cd0290e6711a64a",
+      "size": 31676555
     }
   }
 }
