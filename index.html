@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anton — Code on the go</title>
-  <meta name="description" content="Anton — code on the go. Named for Gilfoyle's server cluster in Silicon Valley, Anton is a personal developer-productivity platform driven from a Flutter app. Plan and build in the loop, or drop a ticket and let an autonomous worker ship a PR. Runs on your own infrastructure. Download for Android, iOS, macOS, and Linux." />
+  <title>Anton — Code from the beach</title>
+  <meta name="description" content="Anton runs AI coding tools on your own computer and puts them on your phone. Self-hosted, for Android, iOS, macOS and Linux. Built on a phone, on a beach." />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
 </head>
-<body>
+<body class="home">
   <!-- ============ NAV ============ -->
   <header class="nav">
     <div class="wrap nav-inner">
@@ -17,11 +17,10 @@
         <span class="brand-name">Anton</span>
       </a>
       <nav class="nav-links">
-        <a href="#modes">Two modes</a>
+        <a href="#what">How it works</a>
         <a href="#download">Download</a>
         <a href="#install">Install</a>
         <a href="./getting-started.html">Getting started</a>
-        <a href="#architecture">Architecture</a>
       </nav>
       <a class="btn btn-ghost nav-cta" href="#download">Get Anton</a>
     </div>
@@ -29,17 +28,78 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
+    <div class="hero-pin">
+      <div class="sky sky-dusk"></div>
+      <div class="sky sky-night"></div>
+    <!-- The beach: an office chair that made it out of the cubicle. -->
+    <svg class="beach" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An office chair under a parasol on a beach at sunset. The phone on its seat says a pull request is ready.">
+      <defs>
+        <radialGradient id="b-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(300 190) scale(620 180)">
+          <stop offset="0" stop-color="#ffc27a" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb37a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="b-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#ffab5e"/></linearGradient>
+        <linearGradient id="b-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa3bd"/><stop offset="1" stop-color="#5cc0c9"/></linearGradient>
+        <linearGradient id="b-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#e2bf88"/></linearGradient>
+        <clipPath id="b-sky"><path d="M0 0H1440V190H0Z"/></clipPath>
+      </defs>
+      <path d="M0 0H1440V190H0Z" fill="url(#b-glow)"/>
+      <g clip-path="url(#b-sky)"><circle class="beach-sun" cx="300" cy="186" r="54" fill="url(#b-sun)" /></g>
+      <path d="M0 190H1440V300H0Z" fill="url(#b-sea)"/>
+      <g fill="none" stroke="#e4fbff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+        <path d="M60 212h70M210 232h46M350 208h38M400 240h64M690 214h44M960 206h60M1070 232h84M1250 212h52M1330 238h60"/>
+      </g>
+      <g class="beach-glints" transform="translate(-270 0)" fill="none" stroke="#ffe3a6" stroke-width="4" stroke-linecap="round">
+        <path d="M526 199h88"/><path d="M544 210h64"/><path d="M536 221h50"/><path d="M558 232h38"/><path d="M550 243h22"/>
+      </g>
+      <!-- boat -->
+      <g transform="translate(110 190)"><path d="M-20 -5H20L13 4H-13Z" fill="#c2553f"/><path d="M-1 -9V-44L-19 -9Z" fill="#ffffff"/><path d="M3 -9V-36L16 -9Z" fill="#8a99ad"/></g>
+      <!-- foam and sand -->
+      <path d="M0 262Q120 246 260 258T540 260T820 254T1120 258T1440 248V340H0Z" fill="#f4fdff" fill-opacity=".9"/>
+      <path d="M0 268Q120 252 260 264T540 266T820 260T1120 264T1440 254V340H0Z" fill="url(#b-sand)"/>
+      <g transform="translate(140 0)">
+      <!-- palm -->
+      <path d="M1196 306Q1204 200 1168 104L1177 101Q1222 196 1216 306Z" fill="#8a6a4c"/>
+      <g transform="translate(1172 104)"><path transform="rotate(-62)" d="M0 0Q38 -30 84 6Q42 -8 0 0Z" fill="#1f8a55"/><path transform="rotate(-118)" d="M0 0Q38 -30 84 6Q42 -8 0 0Z" fill="#1f8a55"/><path transform="rotate(-20)" d="M0 0Q50 -30 112 6Q56 -8 0 0Z" fill="#35b06e"/><path transform="rotate(28)" d="M0 0Q44 -30 98 6Q49 -8 0 0Z" fill="#2a9c61"/><g transform="scale(-1 1)"><path transform="rotate(-20)" d="M0 0Q50 -30 112 6Q56 -8 0 0Z" fill="#35b06e"/><path transform="rotate(28)" d="M0 0Q44 -30 98 6Q49 -8 0 0Z" fill="#2a9c61"/></g><circle cx="-6" cy="7" r="7" fill="#4b3a2e"/><circle cx="8" cy="9" r="7" fill="#5e4a3a"/></g>
+      <path d="M1160 312Q1184 296 1208 297T1258 312Z" fill="#d3ae78"/>
+      </g>
+      <!-- parasol -->
+      <g transform="translate(-200 0)">
+      <ellipse cx="850" cy="311" rx="112" ry="8" fill="#0a0e14" fill-opacity=".18"/>
+      <g transform="rotate(7 900 308)">
+        <path d="M900 308V92" stroke="#f7fafc" stroke-width="5" stroke-linecap="round"/>
+        <path d="M784 146Q796 72 900 66Q1004 72 1016 146Q997 134 978 146Q958 134 939 146Q919 134 900 146Q881 134 861 146Q842 134 822 146Q803 134 784 146Z" fill="#e8eef4"/>
+        <path d="M784 146Q796 72 900 66Q834 84 822 146Q803 134 784 146ZM861 146Q868 88 900 66Q932 88 939 146Q919 134 900 146Q881 134 861 146ZM978 146Q966 84 900 66Q1004 72 1016 146Q997 134 978 146Z" fill="#37c46f"/>
+      </g>
+      <!-- office chair -->
+      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M812 262V288M812 286L778 299M812 286L846 299M812 286V302" stroke="#5f7388" stroke-width="6"/>
+        <path d="M838 252Q862 246 860 222" stroke="#5f7388" stroke-width="6"/>
+        <path d="M790 250V230M780 229H822" stroke="#5f7388" stroke-width="6"/>
+      </g>
+      <g fill="#1b2738" stroke="#8a99ad" stroke-width="2"><circle cx="777" cy="303" r="5"/><circle cx="812" cy="306" r="5"/><circle cx="847" cy="303" r="5"/></g>
+      <rect x="772" y="248" width="80" height="16" rx="8" fill="#38546f"/>
+      <rect x="846" y="166" width="17" height="76" rx="8.5" transform="rotate(9 854 204)" fill="#46688a"/>
+      <!-- phone -->
+      <g transform="rotate(14 832 230)"><rect x="822" y="211" width="21" height="38" rx="4" fill="#0a0e14" stroke="#d7e0ea" stroke-width="1.5"/><rect x="825" y="215" width="15" height="30" rx="2" fill="#4ade80"/></g>
+      <g class="beach-ping">
+        <path d="M649 168H784Q793 168 793 177V193Q793 199 799 206Q788 204 783 202H649Q640 202 640 193V177Q640 168 649 168Z" fill="#111826" stroke="#4ade80" stroke-width="1.5"/>
+        <path d="M654 185l5 5 9-10" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="677" y="191" fill="#d7e0ea" font-size="16">PR is ready</text>
+      </g>
+      <!-- flip-flops -->
+      <g fill="#f87171"><ellipse cx="716" cy="300" rx="15" ry="5" transform="rotate(-8 716 300)"/><ellipse cx="737" cy="309" rx="15" ry="5" transform="rotate(6 737 309)"/></g>
+      <path d="M708 301l6-5 7 3M729 308l6-4 7 4" fill="none" stroke="#0a0e14" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
+      <div class="veil"></div>
+      <div class="shore"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Self-hosted · Flutter-driven · Local AI CLIs</span>
-        <h1>Anton.<br /><span class="accent">Code on the go.</span></h1>
+        <h1>Anton.<br /><span class="accent">Code from the&nbsp;beach.</span></h1>
         <p class="lead">
-          <b>Anton</b> — inspired by the custom server cluster Gilfoyle builds in
-          <em>Silicon Valley</em> — is a personal developer-productivity platform. Stay
-          <em>in the loop</em> with live planning &amp; build sessions, or
-          <em>drop a ticket and walk away</em> while an autonomous worker ships a PR. It runs on
-          <b>your</b> infrastructure and shells out to local AI CLIs — no direct calls to any
-          AI provider API.
+          <b>Anton</b> runs AI coding tools on your own computer and puts them on your phone.
+          Plan a change, watch it being built and review the pull request, wherever you are.
+          <b>Built on a phone, on a beach.</b>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#download">
@@ -57,68 +117,276 @@
           <span>Runs over Tailscale</span>
         </div>
       </div>
+    </div>
 
-      <div class="hero-terminal" aria-hidden="true">
-        <div class="term">
-          <div class="term-bar">
-            <span class="term-dot red"></span>
-            <span class="term-dot yellow"></span>
-            <span class="term-dot green"></span>
-            <span class="term-title">anton@dev-host</span>
-          </div>
-          <pre class="term-body"><span class="c-dim">$</span> <span class="c-cmd">./anton-status</span>
-<span class="c-ok">✔</span> interactive-development-server  <span class="c-dim">:8765</span>
-<span class="c-ok">✔</span> ticketing-service               <span class="c-dim">:8766</span>
-<span class="c-ok">✔</span> implementation-server (worker)  <span class="c-accent">online</span>
-<span class="c-dim">›</span> ticket <span class="c-accent">#142</span> claimed → worktree
-<span class="c-dim">›</span> implement → review <span class="c-ok">✔</span> → tests <span class="c-ok">✔</span>
-<span class="c-dim">›</span> pushed branch — <span class="c-accent">ready for review</span>
-<span class="c-dim">›</span> scan pairing QR to connect 📱</pre>
+      <!-- The web app at real window widths. app.js grows this from a phone to an
+           iPad to a laptop as the page scrolls, and turns the app from its dark
+           theme to its light one as night falls; without it, it is a laptop. -->
+      <div class="device" role="img" aria-label="Anton’s tickets screen on a phone, then an iPad, then a laptop. The layout adds a side rail and then a second pane as it widens.">
+        <div class="device-screen">
+          <img src="./img/app/390-dark.webp" alt="" width="390" height="844" fetchpriority="high" />
+          <img src="./img/app/538-dark.webp" alt="" width="538" height="933" />
+          <img src="./img/app/686-dark.webp" alt="" width="686" height="1022" />
+          <img src="./img/app/834-dark.webp" alt="" width="834" height="1112" />
+          <img src="./img/app/834-light.webp" alt="" width="834" height="1112" />
+          <img src="./img/app/1036-light.webp" alt="" width="1036" height="1041" />
+          <img src="./img/app/1238-light.webp" alt="" width="1238" height="971" />
+          <img src="./img/app/1440-light.webp" alt="" width="1440" height="900" />
         </div>
+        <div class="device-base"></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ TWO MODES ============ -->
-  <section class="section" id="modes">
+  <!-- ============ HOW YOU WORK ============
+       Screens are the real app with a made-up project, surf-report. -->
+  <section class="section" id="what">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">Two modes, two moods</span>
-        <h2>Two ways of working</h2>
-        <p class="section-sub">How involved you want to be is the choice — Anton covers both ends.</p>
+      <div class="way">
+        <div class="way-copy">
+          <h2>Plan in stages</h2>
+          <p>
+            Take an idea from a rough sentence to something ready to build. The AI drafts each
+            stage and asks what it had to assume; you make the decisions. Every stage is saved as
+            a file in your project, and you can skip stages, reorder them or add your own.
+          </p>
+        </div>
+        <!-- On a wide screen the labels sit over the app's own stage tabs, so the
+             screenshot itself is what you click; on a narrow one they are a row above. -->
+        <div class="stages">
+          <fieldset class="stage-tabs">
+            <legend>Look at a planning stage</legend>
+            <label><input type="radio" name="stage" value="brief" /><span>Brief</span></label>
+            <label><input type="radio" name="stage" value="flows" /><span>User flows</span></label>
+            <label><input type="radio" name="stage" value="design" checked /><span>Design</span></label>
+            <label><input type="radio" name="stage" value="architecture" /><span>Architecture</span></label>
+            <label><input type="radio" name="stage" value="checks" /><span>Checks</span></label>
+            <label><input type="radio" name="stage" value="tests" /><span>Tests</span></label>
+            <label><input type="radio" name="stage" value="build" /><span>Build</span></label>
+          </fieldset>
+          <!-- A Z Fold8: unfolded (4:3) where there is room, its cover screen (10:16) on a phone. -->
+          <div class="device fold">
+            <div class="device-screen">
+              <picture data-stage="brief">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-brief-phone.webp" />
+                <img src="./img/app/plan-brief.webp" alt="A plan’s brief beside the chat that wrote it" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="flows">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-flows-phone.webp" />
+                <img src="./img/app/plan-flows.webp" alt="User flows written out as numbered steps" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="design">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-design-phone.webp" />
+                <img src="./img/app/plan-design.webp" alt="A clickable prototype of a surf forecast beside the chat, which asks how saved beaches should be sorted" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="architecture">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-architecture-phone.webp" />
+                <img src="./img/app/plan-architecture.webp" alt="A diagram of three connected parts" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="checks">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-checks-phone.webp" />
+                <img src="./img/app/plan-checks.webp" alt="A security review listing what to fix before building" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="tests">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-tests-phone.webp" />
+                <img src="./img/app/plan-tests.webp" alt="Test scenarios written as given, when, then" width="912" height="684" loading="lazy" />
+              </picture>
+              <picture data-stage="build">
+                <source media="(max-width: 640px)" srcset="./img/app/plan-build-phone.webp" />
+                <img src="./img/app/plan-build.webp" alt="A choice between making tickets and opening a build session" width="912" height="684" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <p class="stage-note" data-stage="brief">What you want in plain words, and what you’re leaving out.</p>
+          <p class="stage-note" data-stage="flows">How someone uses it, step by step, including when something goes wrong.</p>
+          <p class="stage-note" data-stage="design">A prototype you can click through before any real code exists.</p>
+          <p class="stage-note" data-stage="architecture">The parts and how they connect, drawn as a diagram you can tap.</p>
+          <p class="stage-note" data-stage="checks">A second AI, with no part in the design, looks for security and performance problems.</p>
+          <p class="stage-note" data-stage="tests">Plain-English scenarios that say what “done” means.</p>
+          <p class="stage-note" data-stage="build">Hand the finished plan over as tickets, or open a build session.</p>
+        </div>
       </div>
-      <div class="phases">
-        <article class="phase">
-          <div class="phase-num">MODE 01</div>
-          <h3>Active development</h3>
-          <p class="phase-tag">Interactive Development Server · <code>:8765</code></p>
+
+      <div class="way way-build">
+        <div class="way-copy">
+          <h2>Build interactively</h2>
           <p>
-            You're in the loop and care about the code as it changes. Plan a change
-            conversationally, then drive a live build session — a real AI CLI in a terminal
-            on the server, streamed to your phone. Watch it work, chat, answer prompts, and
-            course-correct.
+            Open a session and work through it together. It’s <code>claude</code> or
+            <code>opencode</code> running in a terminal on your own computer: watch the changes
+            land, answer its questions, change its mind.
           </p>
-          <ul class="phase-list">
-            <li>Conversational planning, then a live PTY build session</li>
-            <li>Persistent sessions — close the app, reconnect later</li>
-            <li>Files, git, and projects managed from the phone</li>
-          </ul>
-        </article>
-        <article class="phase">
-          <div class="phase-num">MODE 02</div>
-          <h3>Drop-and-walk-away</h3>
-          <p class="phase-tag">Ticketing Service · <code>:8766</code></p>
           <p>
-            You have a reasonable prompt and no desire to babysit it. Write a ticket, refine
-            it via AI chat until it's implementation-ready, and queue it. A worker picks it up
-            and produces a PR end-to-end — you just review.
+            Sessions live on the server, so you can start at your desk and carry on from your phone.
           </p>
-          <ul class="phase-list">
-            <li>Autonomous review runs generate tickets on a schedule</li>
-            <li>Swipe to triage: queue, backlog, reject, or archive</li>
-            <li>Worker implements → reviews → tests → pushes a PR</li>
+        </div>
+        <div class="way-screens">
+          <img class="shot" src="./img/app/session.webp" alt="A build session on a laptop: code changes, passing tests and a question waiting for an answer" width="1120" height="700" loading="lazy" />
+          <img class="shot shot-phone" src="./img/app/session-phone.webp" alt="A build session on a phone, waiting for an answer" width="390" height="760" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="way">
+        <div class="way-copy">
+          <h2>Or create tickets for worker agents</h2>
+          <p>
+            Write a ticket yourself, or have a plan split into several. Workers take them from the
+            queue, build and test each one in its own copy of the code, and open a pull request for
+            you to review. Add a spare laptop or a Raspberry Pi and more gets done at once.
+          </p>
+        </div>
+        <img class="shot shot-board" src="./img/app/board.webp" alt="A ticket board with inbox, queued, in progress, review and done columns. Two workers, raspberry-pi and old-laptop, each have a ticket in progress" width="1600" height="860" loading="lazy" />
+      </div>
+
+      <div class="way">
+        <div class="way-copy">
+          <h2>Improve your apps while you sleep</h2>
+          <p>
+            Schedule nightly runs with specialized prompts, one each for security, performance,
+            testing, bugs and code quality. Each run reads your project and files what it finds as
+            tickets. In the morning, queue the ones you like and workers build them.
+          </p>
+          <p>
+            Anton shows how many of each prompt’s tickets you kept, so you can see which ones to rewrite.
+          </p>
+        </div>
+        <!-- One night, left to right: prompts run, tickets are filed, you choose. -->
+        <figure class="night">
+          <div class="night-sky" aria-hidden="true">
+            <svg class="night-moon" viewBox="0 0 220 150"><path d="M78 34a34 34 0 1 0 30 50a28 28 0 0 1-30-50Z" fill="#f3e6c0"/><g fill="#dce8f5"><circle cx="24" cy="30" r="1.6"/><circle cx="138" cy="28" r="2"/><circle cx="176" cy="64" r="1.4"/><circle cx="204" cy="22" r="1.7"/><circle cx="150" cy="100" r="1.3"/><circle cx="20" cy="104" r="1.4"/></g></svg>
+            <svg class="night-sun" viewBox="0 0 300 150"><circle cx="150" cy="112" r="46" fill="#ffd98a"/><path d="M0 112H300V150H0Z" fill="#2f8aa3"/><path d="M112 120h76M124 129h52M136 138h28" stroke="#ffe3a6" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="night-heads">
+            <p><b>2 am</b>Five prompts read your code</p>
+            <p><b>While you sleep</b>Each files what it finds</p>
+            <p><b>7 am</b>You choose</p>
+          </div>
+          <ul>
+            <li>
+              <span class="night-prompt"><b>Security</b><small>Holes and weak spots</small></span>
+              <span class="night-ticket">Refuse forecast links that aren’t HTTPS</span>
+              <span class="night-pick">✓ Queued</span>
+            </li>
+            <li>
+              <span class="night-prompt"><b>Performance</b><small>Slow code</small></span>
+              <span class="night-ticket">Load photos only as they scroll into view</span>
+              <span class="night-pick">✓ Queued</span>
+            </li>
+            <li>
+              <span class="night-prompt"><b>Testing</b><small>Missing and flaky tests</small></span>
+              <span class="night-ticket">Test the forecast screen with no connection</span>
+              <span class="night-pick">✓ Queued</span>
+            </li>
+            <li>
+              <span class="night-prompt"><b>Bugs</b><small>Wrong logic and edge cases</small></span>
+              <span class="night-ticket">High tide is missing on days with only one</span>
+              <span class="night-pick">✓ Queued</span>
+            </li>
+            <li>
+              <span class="night-prompt"><b>Code quality</b><small>Hard-to-read code</small></span>
+              <span class="night-ticket">Merge the two date formatters</span>
+              <span class="night-pick is-no">✕ Skipped</span>
+            </li>
           </ul>
-        </article>
+        </figure>
+      </div>
+
+      <div class="way">
+        <div class="way-copy">
+          <h2>Customize everything</h2>
+          <p>
+            Every planning stage and every nightly run has a prompt you can read and rewrite. Add
+            stages and prompts of your own, then set the schedule and theme to suit you. Pick a
+            setting to see it in the app.
+          </p>
+        </div>
+        <div class="stages">
+          <fieldset class="stage-tabs setting-tabs">
+            <legend>Look at a settings page</legend>
+            <label><input type="radio" name="setting" value="set-device" /><span>This device</span></label>
+            <label><input type="radio" name="setting" value="set-planning" checked /><span>Planning prompts</span></label>
+            <label><input type="radio" name="setting" value="set-automation" /><span>Automation</span></label>
+          </fieldset>
+          <div class="device">
+            <div class="device-screen">
+              <picture data-stage="set-device">
+                <source media="(max-width: 640px)" srcset="./img/app/set-device-phone.webp" />
+                <img src="./img/app/set-device.webp" alt="The settings for this device: a dark, light or mixed theme, and mouse or touch input" width="1120" height="700" loading="lazy" />
+              </picture>
+              <picture data-stage="set-planning">
+                <source media="(max-width: 640px)" srcset="./img/app/set-planning-phone.webp" />
+                <img src="./img/app/set-planning.webp" alt="Settings with the planning prompts open. The Brief prompt is being edited, and Save is lit" width="1120" height="700" loading="lazy" />
+              </picture>
+              <picture data-stage="set-automation">
+                <source media="(max-width: 640px)" srcset="./img/app/set-automation-phone.webp" />
+                <img src="./img/app/set-automation.webp" alt="Settings with automation open: the run schedule, limits and the prompt for unattended runs" width="1120" height="700" loading="lazy" />
+              </picture>
+            </div>
+            <div class="device-base"></div>
+          </div>
+          <p class="stage-note" data-stage="set-device">Dark, light or mixed, with a mouse or a finger. Each device keeps its own.</p>
+          <p class="stage-note" data-stage="set-planning">Rewrite what the AI is told at each stage. Rename stages, move them or add your own.</p>
+          <p class="stage-note" data-stage="set-automation">Choose when unattended runs start, how long they get, and the instructions they follow.</p>
+        </div>
+      </div>
+
+      <div class="way way-build way-server">
+        <div class="way-copy">
+          <h2>Run everything on your own devices</h2>
+          <p>
+            Anton lives on a machine you own: a home server, an old laptop, a Raspberry Pi, a small
+            box on a shelf. Your projects, plans, tickets and sessions are kept there, and it uses the AI tools
+            you’re already signed in to.
+          </p>
+          <p>
+            Your phone reaches it from anywhere over Tailscale. The server can stay in the garage
+            while you’re on the beach.
+          </p>
+          <p>It’s named after the server Gilfoyle builds in <em>Silicon Valley</em>.</p>
+        </div>
+        <div class="server-scene">
+          <svg viewBox="0 0 620 600" role="img" aria-label="A dark garage with three machines that could run Anton: a laptop on a workbench, and a Raspberry Pi and a small square server on a shelf, all connected to a phone">
+            <rect width="620" height="600" rx="18" fill="#0b1420"/>
+            <path d="M0 526H620V582Q620 600 602 600H18Q0 600 0 582Z" fill="#142235"/>
+            <!-- a high window, and the night outside -->
+            <rect x="100" y="40" width="150" height="84" rx="6" fill="#1d3a57"/><circle cx="216" cy="70" r="13" fill="#f3e6c0"/>
+            <path d="M100 110Q138 100 174 108T250 104V118Q250 124 244 124H106Q100 124 100 118Z" fill="#2b6a80"/>
+            <path d="M175 40V124M100 82H250" stroke="#0b1420" stroke-width="5"/>
+            <!-- how each one reaches the phone -->
+            <path class="server-link" d="M370 400H480M392 180V400M530 180V256" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+            <!-- the shelf -->
+            <path d="M346 172V194M574 172V194" stroke="#7a5433" stroke-width="8" stroke-linecap="round"/>
+            <rect x="318" y="162" width="284" height="12" rx="3" fill="#b07a48"/>
+            <!-- a Raspberry Pi, standing against the wall -->
+            <g transform="translate(328 78)">
+              <rect width="128" height="84" rx="7" fill="#2f8f57"/>
+              <rect x="12" y="4" width="88" height="16" rx="2" fill="#10241a"/><path d="M16 9V9.01M16 15V15.01M22 9V9.01M22 15V15.01M28 9V9.01M28 15V15.01M34 9V9.01M34 15V15.01M40 9V9.01M40 15V15.01M46 9V9.01M46 15V15.01M52 9V9.01M52 15V15.01M58 9V9.01M58 15V15.01M64 9V9.01M64 15V15.01M70 9V9.01M70 15V15.01M76 9V9.01M76 15V15.01M82 9V9.01M82 15V15.01M88 9V9.01M88 15V15.01M94 9V9.01M94 15V15.01" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/>
+              <rect x="34" y="32" width="27" height="27" rx="3" fill="#c9d3dc"/><rect x="70" y="34" width="20" height="24" rx="2" fill="#10241a"/>
+              <path d="M16 76V84M36 74V84M54 74V84" stroke="#c9d3dc" stroke-width="10"/>
+              <rect x="104" y="8" width="30" height="20" rx="2" fill="#c9d3dc"/><rect x="104" y="33" width="30" height="20" rx="2" fill="#c9d3dc"/><rect x="104" y="58" width="30" height="20" rx="2" fill="#93a3b3"/>
+              <path d="M111 18H134M111 43H134" stroke="#2b6cb0" stroke-width="5"/>
+              <circle class="led" cx="13" cy="34" r="3.5" fill="#ff6b5e"/><circle class="led" cx="13" cy="46" r="3.5" fill="#b6f58c"/>
+            </g>
+            <!-- a small square server -->
+            <g transform="translate(486 66)">
+              <rect width="96" height="96" rx="14" fill="#d5dde5"/><rect x="8" y="8" width="80" height="80" rx="8" fill="#22344a"/>
+              <path d="M22 24H74M22 34H74M22 44H74M22 54H74" stroke="#101c2c" stroke-width="4" stroke-linecap="round"/>
+              <circle class="led" cx="24" cy="73" r="4.5" fill="#4ade80"/><rect x="50" y="69" width="24" height="8" rx="2" fill="#101c2c"/>
+            </g>
+            <!-- the workbench -->
+            <ellipse cx="228" cy="532" rx="164" ry="9" fill="#070d15"/>
+            <path d="M104 430V530M352 430V530" stroke="#7a5433" stroke-width="12" stroke-linecap="round"/><path d="M104 484H352" stroke="#7a5433" stroke-width="8"/>
+            <rect x="80" y="420" width="296" height="16" rx="4" fill="#b07a48"/>
+            <!-- an old laptop on it -->
+            <g transform="translate(100 255) scale(1.5)">
+              <rect x="14" width="142" height="98" rx="8" fill="#93a3b3"/><rect x="21" y="7" width="128" height="84" rx="3" fill="#0f2740"/>
+              <path d="M32 24H74M32 38H104M32 52H90" stroke="#7fd4e6" stroke-width="5" stroke-linecap="round"/><path d="M32 70H48" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+              <path d="M0 98H170V103Q170 110 160 110H10Q0 110 0 103Z" fill="#c9d3dc"/><path d="M68 98H102V101Q102 103 99 103H71Q68 103 68 101Z" fill="#93a3b3"/>
+            </g>
+            <!-- a surfboard against the wall -->
+            <path d="M28 530Q4 388 38 260Q72 388 50 530Z" fill="#e8b45a"/><path d="M39 278V526" stroke="#c2553f" stroke-width="4"/>
+          </svg>
+          <img class="shot shot-phone" src="./img/app/home-phone.webp" alt="Anton’s home screen on a phone, connected to home-server: tickets, workers and two projects" width="390" height="780" loading="lazy" />
+        </div>
       </div>
     </div>
   </section>
@@ -130,14 +398,18 @@
         <span class="kicker">Download &amp; install</span>
         <h2>Get Anton</h2>
         <p class="section-sub">
-          The <b>mobile app</b> is the primary UI for both modes. It connects to the <b>server</b>,
+          The <b>mobile app</b> is how you use Anton. It connects to the <b>server</b>,
           which you run on the machine that holds your code.
         </p>
       </div>
 
+      <!-- Each kind of download sits on the machine it is for: the apps on a phone, the
+           server on a laptop, the worker on a Raspberry Pi. -->
+      <div class="get">
       <!-- MOBILE -->
+      <div class="get-phone">
       <h3 class="group-title"><span class="group-tag">Mobile app</span> The primary client</h3>
-      <div class="cards">
+      <div class="cards on-phone">
         <article class="card" data-platform="android">
           <div class="card-top">
             <div class="card-icon">🤖</div>
@@ -163,13 +435,16 @@
         </article>
       </div>
 
+      </div>
+
       <!-- SERVER -->
+      <div class="get-laptop">
       <!-- One line per platform. These cards replaced a macOS "quick start" and a
            Linux "full setup" section that repeated the install line three times
            between them; what comes after installing is getting-started.html. The
            old #quickstart and #manual-install anchors are kept for existing links. -->
       <h3 class="group-title" id="install"><span class="group-tag">Server</span> One line to install</h3>
-      <div class="cards server-cards">
+      <div class="cards server-cards on-laptop">
         <article class="card" data-platform="macos" id="quickstart">
           <div class="card-top">
             <div class="card-icon"></div>
@@ -296,8 +571,14 @@ journalctl --user -u anton -f</code></pre>
         </article>
       </div>
 
+      <div class="laptop-base" aria-hidden="true"></div>
+      </div>
+
       <!-- WORKER: only the worker, on another machine, for an Anton already running. -->
+      <div class="get-pi">
       <h3 class="group-title" id="worker"><span class="group-tag">Worker</span> Add a worker on another machine</h3>
+      <div class="pi">
+      <div class="pi-pins" aria-hidden="true"></div>
       <div class="cards server-cards worker-cards">
         <article class="card" data-platform="worker">
           <div class="card-top">
@@ -348,114 +629,11 @@ journalctl --user -u anton -f</code></pre>
           </details>
         </article>
       </div>
-
-      <!-- WHAT'S INSIDE -->
-      <div class="bundle">
-        <div class="bundle-title">What's in the server bundle</div>
-        <ul class="bundle-list">
-          <li><code>anton</code><span class="bundle-role">Interactive Development Server — live planning &amp; build sessions</span><span class="bundle-port">:8765</span></li>
-          <li><code>anton-ticketing</code><span class="bundle-role">Ticketing Service — tickets, autonomous runs, queue, web dashboard</span><span class="bundle-port">:8766</span></li>
-          <li><code>anton-impl-server</code><span class="bundle-role">Implementation worker — claims tickets, ships PRs</span><span class="bundle-port">outbound</span></li>
-        </ul>
+      <div class="pi-chips" aria-hidden="true"><i class="pi-cpu"></i><i class="pi-ram"></i><i class="pi-leds"></i></div>
+      <div class="pi-ports" aria-hidden="true"><i class="pi-usb"></i><i class="pi-usb"></i><i class="pi-lan"></i></div>
+      <div class="pi-plugs" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-
-      <!-- The way on from here: everything after the install line is the guide. -->
-      <a class="guide-next" href="./getting-started.html">
-        <div class="guide-next-copy">
-          <span class="guide-next-kicker">Installed? Next</span>
-          <h3>Getting started</h3>
-          <p>Six short steps from a running server to your first PR, illustrated for macOS and Linux.</p>
-          <span class="btn btn-primary">Open the guide →</span>
-        </div>
-        <ol class="guide-next-steps" aria-label="What the guide covers">
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="gn-label">Tools</span></li>
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/></svg></span><span class="gn-label">Tailscale</span></li>
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><span class="gn-label">Dashboards</span></li>
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="gn-label">Projects</span></li>
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><span class="gn-label">Pair phone</span></li>
-            <li><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M18 5l2 2"/></svg></span><span class="gn-label">GitHub key</span></li>
-            <li class="gn-done"><span class="gn-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="gn-label">First PR</span></li>
-        </ol>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ ARCHITECTURE ============ -->
-  <section class="section" id="architecture">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">Under the hood</span>
-        <h2>How the pieces fit</h2>
-        <p class="section-sub">
-          Three independent Go binaries plus the Flutter app. Two services are stationary on the
-          dev host; the worker runs on any approved machine and connects outbound. FCM is the only
-          external cloud dependency — used solely to wake the app.
-        </p>
       </div>
-
-      <div class="arch">
-        <div class="arch-node arch-node-app">
-          <div class="arch-node-title">📱 Flutter mobile app</div>
-          <div class="arch-node-sub">iOS · Android — the primary client</div>
-          <ul class="arch-inline">
-            <li>planning chat</li>
-            <li>build terminal</li>
-            <li>ticket triage + per-ticket chat</li>
-            <li>dashboard</li>
-          </ul>
-        </div>
-
-        <div class="arch-conn">
-          <span class="arch-conn-arrow">▼</span>
-          <span class="arch-conn-label">WSS / HTTPS · over Tailscale</span>
-          <span class="arch-conn-arrow">▼</span>
-        </div>
-
-        <div class="arch-row">
-          <div class="arch-node arch-node-primary">
-            <div class="arch-node-title">◆ anton</div>
-            <div class="arch-node-sub">Interactive Development Server · <code>:8765</code></div>
-            <ul>
-              <li>Planning sessions (WS)</li>
-              <li>Build sessions in a PTY (WS)</li>
-              <li>Files · git · projects</li>
-              <li>FCM push when AI waits</li>
-            </ul>
-          </div>
-          <div class="arch-node arch-node-primary">
-            <div class="arch-node-title">◆ anton-ticketing</div>
-            <div class="arch-node-sub">Ticketing Service · <code>:8766</code></div>
-            <ul>
-              <li>Autonomous ticket runs</li>
-              <li>Ticket lifecycle + triage</li>
-              <li>Per-ticket AI chat</li>
-              <li>Worker queue + embedded dashboard</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="arch-conn">
-          <span class="arch-conn-arrow">▼</span>
-          <span class="arch-conn-label">claim / complete · Ed25519-signed HTTP</span>
-          <span class="arch-conn-arrow">▼</span>
-        </div>
-
-        <div class="arch-node arch-node-worker">
-          <div class="arch-node-title">◆ anton-impl-server</div>
-          <div class="arch-node-sub">Implementation Server · worker · any machine · outbound only</div>
-          <ul class="arch-inline">
-            <li>claim → git worktree</li>
-            <li>implement → review-loop</li>
-            <li>tests → push PR</li>
-            <li>Docker preview → report back</li>
-          </ul>
-        </div>
-
-        <div class="arch-foot">
-          <span class="arch-foot-chip">☁️ FCM</span>
-          data-only push wakes the app — <b>your prompt content never leaves your server</b>.
-          AI CLIs (<code>claude</code> / <code>opencode</code>) run as local subprocesses.
-        </div>
       </div>
     </div>
   </section>
@@ -466,12 +644,12 @@ journalctl --user -u anton -f</code></pre>
       <div class="footer-brand">
         <span class="brand-mark">◆</span>
         <span class="brand-name">Anton</span>
-        <p>A personal developer-productivity platform, driven from your phone.</p>
+        <p>From cubicles to beaches. Built on a phone, on a beach.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
           <h5>Product</h5>
-          <a href="#modes">Two modes</a>
+          <a href="#what">How it works</a>
           <a href="#download">Download</a>
           <a href="#install">Install</a>
           <a href="./getting-started.html">Getting started</a>
