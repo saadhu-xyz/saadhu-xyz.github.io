@@ -31,8 +31,8 @@
     <div class="hero-pin">
       <div class="sky sky-dusk"></div>
       <div class="sky sky-night"></div>
-    <!-- The beach: a phone on a beach chair, doing the work. -->
-    <svg class="beach" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A striped beach chair under a parasol at sunset. The phone on it says a pull request is ready.">
+    <!-- The beach: a phone on a sun lounger, doing the work. -->
+    <svg class="beach" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A striped sun lounger under a parasol at sunset. The phone on it says a pull request is ready.">
       <defs>
         <radialGradient id="b-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(300 190) scale(620 180)">
           <stop offset="0" stop-color="#ffc27a" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb37a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
@@ -64,30 +64,32 @@
       </g>
       <!-- parasol -->
       <g transform="translate(-200 0)">
-      <ellipse cx="850" cy="311" rx="112" ry="8" fill="#0a0e14" fill-opacity=".18"/>
+      <ellipse cx="812" cy="309" rx="142" ry="8" fill="#0a0e14" fill-opacity=".18"/>
       <g transform="rotate(7 900 308)">
         <path d="M900 308V92" stroke="#f7fafc" stroke-width="5" stroke-linecap="round"/>
         <path d="M784 146Q796 72 900 66Q1004 72 1016 146Q997 134 978 146Q958 134 939 146Q919 134 900 146Q881 134 861 146Q842 134 822 146Q803 134 784 146Z" fill="#e8eef4"/>
         <path d="M784 146Q796 72 900 66Q834 84 822 146Q803 134 784 146ZM861 146Q868 88 900 66Q932 88 939 146Q919 134 900 146Q881 134 861 146ZM978 146Q966 84 900 66Q1004 72 1016 146Q997 134 978 146Z" fill="#37c46f"/>
       </g>
-      <!-- beach chair: a striped sling on a folding wooden frame -->
-      <g fill="none" stroke-linecap="round" stroke-width="6">
-        <g transform="translate(26 -15)" stroke="#8f6238"><path d="M760 304L876 168M746 244L868 304"/></g>
-        <path d="M876 168L902 153M746 244L772 229M868 304L894 289" stroke="#8f6238"/>
-        <g stroke-width="5.5" stroke-linecap="butt"><path transform="translate(24 -14.4)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#f0705c"/><path transform="translate(20 -12)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#fff3dc"/><path transform="translate(16 -9.6)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#f0705c"/><path transform="translate(12 -7.2)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#fff3dc"/><path transform="translate(8 -4.8)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#f0705c"/><path transform="translate(4 -2.4)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#fff3dc"/><path transform="translate(0 0)" d="M874 172C842 226 822 266 798 263C780 261 766 253 750 246" stroke="#f0705c"/></g>
-        <g stroke="#b98149"><path d="M760 304L876 168M746 244L868 304"/></g>
+      <!-- sun lounger, its back raised -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+        <path d="M700 251V281M838 251V281" stroke="#8f6238"/>
+        <path d="M716 276H872M730 276V305M862 276V305M850 243L862 276" stroke="#b98149"/>
       </g>
-      <circle cx="812" cy="276" r="3" fill="#6f4a28"/>
-      <!-- phone -->
-      <g transform="translate(824 230) rotate(30)"><rect x="-12" y="-21" width="24" height="42" rx="4.5" fill="#0a0e14" stroke="#d7e0ea" stroke-width="1.5"/><rect x="-8.5" y="-16.5" width="17" height="33" rx="2" fill="#4ade80"/></g>
-      <g class="beach-ping">
+      <path d="M716.0 266.0L818.0 266.0L890.0 204.0L893.0 210.0L821.0 273.0L716.0 273.0Z" fill="#c24f3f"/>
+      <path d="M716.0 266.0L818.0 266.0L890.0 204.0L885.4 200.7L813.4 262.7L711.4 262.7Z" fill="#f0705c"/><path d="M711.4 262.7L813.4 262.7L885.4 200.7L880.9 197.4L808.9 259.4L706.9 259.4Z" fill="#fff3dc"/><path d="M706.9 259.4L808.9 259.4L880.9 197.4L876.3 194.1L804.3 256.1L702.3 256.1Z" fill="#f0705c"/><path d="M702.3 256.1L804.3 256.1L876.3 194.1L871.7 190.9L799.7 252.9L697.7 252.9Z" fill="#fff3dc"/><path d="M697.7 252.9L799.7 252.9L871.7 190.9L867.1 187.6L795.1 249.6L693.1 249.6Z" fill="#f0705c"/><path d="M693.1 249.6L795.1 249.6L867.1 187.6L862.6 184.3L790.6 246.3L688.6 246.3Z" fill="#fff3dc"/><path d="M688.6 246.3L790.6 246.3L862.6 184.3L858.0 181.0L786.0 243.0L684.0 243.0Z" fill="#f0705c"/>
+      <!-- phone, sitting up against the raised back -->
+      <path d="M790 258L812 260L842 236L830 228Z" fill="#7a2f22" fill-opacity=".35"/>
+      <g transform="translate(811 235) rotate(20)"><rect x="-12.5" y="-23" width="25" height="46" rx="4.5" fill="#0a0e14" stroke="#d7e0ea" stroke-width="1.5"/><rect x="-9" y="-18.5" width="18" height="37" rx="2" fill="#4ade80"/></g>
+      <g transform="translate(-10 -6)"><g class="beach-ping">
         <path d="M649 168H784Q793 168 793 177V193Q793 199 799 206Q788 204 783 202H649Q640 202 640 193V177Q640 168 649 168Z" fill="#111826" stroke="#4ade80" stroke-width="1.5"/>
         <path d="M654 185l5 5 9-10" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <text x="677" y="191" fill="#d7e0ea" font-size="16">PR is ready</text>
-      </g>
+      </g></g>
       <!-- flip-flops -->
+      <g transform="translate(-62 -2)">
       <g fill="#f87171"><ellipse cx="716" cy="300" rx="15" ry="5" transform="rotate(-8 716 300)"/><ellipse cx="737" cy="309" rx="15" ry="5" transform="rotate(6 737 309)"/></g>
       <path d="M708 301l6-5 7 3M729 308l6-4 7 4" fill="none" stroke="#0a0e14" stroke-width="2" stroke-linecap="round"/>
+      </g>
       </g>
     </svg>
       <div class="veil"></div>
