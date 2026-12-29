@@ -97,11 +97,16 @@ loadReleases().then((artifacts) => {
 (function detectOS() {
   const ua = navigator.userAgent || "";
   const p = navigator.platform || "";
+  // Big-screen Android browsers ask for the desktop site and then say they are
+  // Linux; iPads say they are Macs. A finger as the main pointer gives the first
+  // away (a touchscreen laptop's is still its trackpad), and more than one touch
+  // point the second, as no Mac has a touchscreen.
+  const finger = matchMedia("(pointer: coarse)").matches;
   let os = null;
-  if (/Android/i.test(ua)) os = "android";
-  else if (/iPhone|iPad|iPod/i.test(ua)) os = "ios";
+  if (/Android/i.test(ua) || (/Linux/i.test(p) && finger)) os = "android";
+  else if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(p) && navigator.maxTouchPoints > 1)) os = "ios";
   else if (/Mac/i.test(p) || /Mac OS X/i.test(ua)) os = "macos";
-  else if (/Linux/i.test(p) && !/Android/i.test(ua)) os = "linux";
+  else if (/Linux/i.test(p)) os = "linux";
   else if (/Win/i.test(p)) os = null; // no Windows server build
 
   // hero button label
@@ -166,3 +171,92 @@ function openLinkedDetails() {
 }
 openLinkedDetails();
 window.addEventListener("hashchange", openLinkedDetails);
+
+/* ---- hero: the app grows from a phone to a laptop as the beach gets dark ---- */
+function growHero() {
+  const hero = document.querySelector(".home .hero");
+  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const nav = document.querySelector(".nav");
+  const pin = hero.querySelector(".hero-pin");
+  const copy = hero.querySelector(".hero-copy");
+  const device = hero.querySelector(".device");
+  const screen = hero.querySelector(".device-screen");
+  const base = hero.querySelector(".device-base");
+  const shots = [...screen.children];
+  const widths = shots.map((img) => Number(img.getAttribute("width"))); // the app's own width, not the drawn one
+  // The device is placed against the pinned scene, not the text column.
+  pin.append(device);
+  hero.classList.add("is-live");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const span = (p, from, to) => { const t = clamp((p - from) / (to - from)); return t * t * (3 - 2 * t); };
+  let stops;
+
+  function measure() {
+    const inner = copy.parentElement;
+    const W = pin.clientWidth, H = pin.clientHeight, narrow = W <= 900;
+    const fit = (w, h, maxW, maxH) => { const k = Math.min(maxW / w, maxH / h); return { w: w * k, h: h * k }; };
+    const phone = fit(390, 844, W * .62, Math.min(H - 84, 664));
+    const column = inner.clientWidth;
+    stops = [
+      { ...phone, r: 34, b: 9, app: 390,
+        x: narrow ? W / 2 : W / 2 + Math.min(column, 1120) * .3,
+        y: narrow ? inner.offsetTop + copy.offsetTop + copy.offsetHeight + 16 + phone.h / 2 : H / 2 },
+      { ...fit(834, 1112, W * .82, H - 92), r: 26, b: 14, app: 834, x: W / 2, y: H / 2 },
+      { ...fit(1440, 900, W * .87, H - 104), r: 14, b: 10, app: 1440, x: W / 2, y: H / 2 - 7 },
+    ];
+    draw();
+  }
+
+  function draw() {
+    const top = hero.getBoundingClientRect().top - 64;
+    const p = clamp(-top / (hero.offsetHeight - pin.offsetHeight));
+    const toTablet = span(p, .06, .4), toLaptop = span(p, .52, .86);
+    const [from, to, t] = toLaptop > 0 ? [stops[1], stops[2], toLaptop] : [stops[0], stops[1], toTablet];
+    const at = (key) => mix(from[key], to[key], t);
+
+    const small = Math.min(1, pin.clientWidth / 900 + .3); // thinner frames on a phone
+    const frame = at("b") * small, w = at("w") + frame * 2, h = at("h") + frame * 2;
+    device.style.width = `${w}px`;
+    device.style.height = `${h}px`;
+    device.style.transform = `translate(${at("x") - w / 2}px, ${at("y") - h / 2}px)`;
+    screen.style.borderWidth = `${frame}px`;
+    screen.style.borderRadius = `${at("r") * small}px`;
+    base.style.opacity = span(toLaptop, .6, 1);
+
+    // The shot taken nearest this width, fading into the next one over it.
+    const app = at("app");
+    shots.forEach((img, i) => {
+      const grown = widths[i] - widths[i - 1];
+      if (i === 0) img.style.opacity = 1;
+      // The same width twice is the app's dark theme, then its light one: they
+      // change over, top to bottom, while the iPad holds still and night falls.
+      else if (grown === 0) {
+        const shown = span(p, .4, .52);
+        img.style.opacity = shown > 0 ? 1 : 0;
+        img.style.clipPath = `inset(0 0 ${100 - 100 * shown}% 0)`;
+      }
+      else img.style.opacity = span((app - widths[i - 1]) / grown, .4, .6);
+    });
+
+    const away = span(p, .02, .16);
+    copy.style.opacity = 1 - away;
+    copy.style.transform = `translateY(${-40 * away}px)`;
+    copy.style.visibility = away === 1 ? "hidden" : "";
+    hero.style.setProperty("--dusk", span(p, .08, .5));
+    hero.style.setProperty("--night", span(p, .48, .95));
+    nav.classList.toggle("on-day", p < .22);
+  }
+
+  let queued = false;
+  addEventListener("scroll", () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; draw(); });
+  }, { passive: true });
+  addEventListener("resize", measure);
+  measure();
+}
+
+growHero();

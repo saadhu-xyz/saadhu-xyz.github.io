@@ -2,7 +2,7 @@
 
 A single, self-contained static site for distributing Anton's binaries:
 
-- **Mobile app** (Android APK, iOS TestFlight) — the primary client for both modes
+- **Mobile app** (Android APK, iOS TestFlight) — the primary client
 - **Server** (macOS `.dmg`, Linux `.tar.gz`) — ships three Go binaries:
   `anton` (Interactive Development Server, `:8765`),
   `anton-ticketing` (Ticketing Service, `:8766`), and
@@ -23,6 +23,7 @@ No build step, no dependencies:
 | `index.html` | the landing page |
 | `privacy.html` | what the opt-in usage metrics send, keep and let you delete; keep it in step with `pkg/usagemetrics` in the anton repo |
 | `getting-started.html`, `guide.js` | the onboarding guide, in macOS and Linux tabs (`#macos`, `#linux`) |
+| `img/app/` | the landing page's app screenshots, taken from a demo project; they show no version, so a release never makes them stale |
 | `img/guide/` | the guide's illustrations — drawn mockups, to be replaced by screenshots |
 | `styles.css`, `app.js` | its styles and download wiring |
 | `releases.json` | the release manifest, refreshed by `packaging/release.sh` |
@@ -191,6 +192,10 @@ origin sidesteps that.
 Every release refreshes it: `../anton/packaging/release.sh` copies the new
 manifest here as its last step, commits `releases.json` to `main`, and pushes —
 the push is what takes it live.
+
+So a redesign has to keep two things: `releases.json` at the repository root, and
+the `data-dl` (link) and `data-ver` (version) attributes that `app.js` fills in.
+Never type a version or a download URL into the page.
 
 ## Features
 
