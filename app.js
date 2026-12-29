@@ -97,11 +97,16 @@ loadReleases().then((artifacts) => {
 (function detectOS() {
   const ua = navigator.userAgent || "";
   const p = navigator.platform || "";
+  // Big-screen Android browsers ask for the desktop site and then say they are
+  // Linux; iPads say they are Macs. A finger as the main pointer gives the first
+  // away (a touchscreen laptop's is still its trackpad), and more than one touch
+  // point the second, as no Mac has a touchscreen.
+  const finger = matchMedia("(pointer: coarse)").matches;
   let os = null;
-  if (/Android/i.test(ua)) os = "android";
-  else if (/iPhone|iPad|iPod/i.test(ua)) os = "ios";
+  if (/Android/i.test(ua) || (/Linux/i.test(p) && finger)) os = "android";
+  else if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(p) && navigator.maxTouchPoints > 1)) os = "ios";
   else if (/Mac/i.test(p) || /Mac OS X/i.test(ua)) os = "macos";
-  else if (/Linux/i.test(p) && !/Android/i.test(ua)) os = "linux";
+  else if (/Linux/i.test(p)) os = "linux";
   else if (/Win/i.test(p)) os = null; // no Windows server build
 
   // hero button label

@@ -37,7 +37,8 @@
   function fromOS() {
     const ua = navigator.userAgent || "";
     const p = navigator.platform || "";
-    const linux = /Linux/i.test(p) && !/Android/i.test(ua);
+    // Android can say it is Linux (see detectOS in app.js); a finger gives it away.
+    const linux = /Linux/i.test(p) && !/Android/i.test(ua) && !matchMedia("(pointer: coarse)").matches;
     return panels.findIndex((pl) => pl.id === (linux ? "linux" : "macos"));
   }
 
