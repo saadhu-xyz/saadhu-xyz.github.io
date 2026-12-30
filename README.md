@@ -175,6 +175,16 @@ Because every path in the page is relative, the same tree serves correctly from
 `./serve.sh`, from a subdirectory, and from the Pages root — nothing is pinned to
 a particular origin.
 
+**When you change a `.css` or `.js` file, raise its `?v=` number on every page:**
+
+```sh
+sed -i 's/?v=2"/?v=3"/' *.html
+```
+
+Cloudflare lets browsers keep those files for four hours but the pages for only ten
+minutes, so without a new number returning visitors get the new page with the old
+styling. Releases don't need it: `releases.json` isn't kept that long.
+
 ## Where downloads come from
 
 Every link and version on the page comes from `releases.json`, a verbatim copy of
