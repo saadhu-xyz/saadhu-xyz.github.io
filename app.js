@@ -26,7 +26,9 @@
    attribute names are the page's vocabulary, the keys are the manifest's; this
    is the one place the two meet. */
 const PLATFORM_OF = {
-  "android":      "android",
+  "android":      "android-arm64", // nearly every phone; see artifactFor
+  "android-armv7":  "android-armv7",
+  "android-x86_64": "android-x86_64",
   "ios":          "ios",
   "macos-arm64":  "macos-arm64",
   "macos-x86_64": "macos-intel",
@@ -35,7 +37,7 @@ const PLATFORM_OF = {
   "linux-desktop-amd64": "linux-desktop-x86",
   // Legacy grouped labels, kept so older markup keeps working. "server" maps to
   // Linux because that is the only server artifact this page links directly.
-  "mobile":       "android",
+  "mobile":       "android-arm64",
   "server":       "linux-x86",
   "macos":        "macos-arm64",
   "linux":        "linux-x86",
@@ -56,9 +58,28 @@ async function loadReleases() {
   }
 }
 
+/* The release entry for a data-dl / data-ver name. Until a release has one APK
+   per CPU type, the main Android button gives the single one for all of them. */
+function artifactFor(artifacts, name) {
+  const key = PLATFORM_OF[name];
+  return artifacts[key] || (key === "android-arm64" ? artifacts.android : undefined);
+}
+
+/* Smaller links to files few people need: shown, with the size, only once the
+   file is published. */
+function showOptional(artifacts) {
+  document.querySelectorAll("[data-optional]").forEach((el) => {
+    const art = artifactFor(artifacts, el.getAttribute("data-optional"));
+    if (!art || !art.url) return;
+    el.querySelector(".dl-size").textContent = formatSize(art.size);
+    el.hidden = false;
+    el.parentElement.hidden = false;
+  });
+}
+
 function wireDownloads(artifacts) {
   document.querySelectorAll("[data-dl]").forEach((el) => {
-    const art = artifacts[PLATFORM_OF[el.getAttribute("data-dl")]];
+    const art = artifactFor(artifacts, el.getAttribute("data-dl"));
     const url = art && art.url;
 
     el.setAttribute("href", url || "#");
@@ -77,8 +98,12 @@ function wireDownloads(artifacts) {
 
 function fillVersions(artifacts) {
   document.querySelectorAll("[data-ver]").forEach((el) => {
-    const art = artifacts[PLATFORM_OF[el.getAttribute("data-ver")]];
+    const art = artifactFor(artifacts, el.getAttribute("data-ver"));
     el.textContent = (art && art.version) || "";
+  });
+  document.querySelectorAll("[data-size]").forEach((el) => {
+    const art = artifactFor(artifacts, el.getAttribute("data-size"));
+    el.textContent = art ? formatSize(art.size) : "";
   });
 }
 
@@ -91,6 +116,7 @@ function formatSize(bytes) {
 loadReleases().then((artifacts) => {
   wireDownloads(artifacts);
   fillVersions(artifacts);
+  showOptional(artifacts);
 });
 
 /* ---- OS detection: highlight the visitor's platform ---- */
