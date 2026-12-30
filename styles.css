@@ -361,6 +361,10 @@ code {
 /* Sits under a card's code block: the "read it first" aside, small and quiet so
    the command above it stays the thing the eye lands on. */
 .card-note { color: var(--text-mut); font-size: .82rem; margin: 10px 0 16px; }
+/* Under a card's button: smaller links to files few people need. */
+.card-others { margin: 10px 0 0; }
+.card-others span[data-optional] { display: block; }
+.card-others span[hidden] { display: none; }
 /* A labelled choice of install line within one card (Linux: desktop or headless). */
 .install-option { color: var(--text-dim); font-size: .88rem; margin: 16px 0 8px; }
 .install-option b { color: var(--text); }
@@ -505,6 +509,8 @@ code {
 .on-phone::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 180px; height: 4px; margin-left: -90px; border-radius: 4px; background: #6d8096; }
 .on-phone .card { height: 100%; justify-content: center; }
 .on-phone .card-desc { flex: 0 0 auto; min-height: 4.8em; }
+.on-phone:has(.card-others:not([hidden])) { align-items: stretch; align-content: center; }
+.on-phone:has(.card-others:not([hidden])) .card { justify-content: flex-start; }
 .on-phone .card + .card { border-left: 1px solid #2b3f57; }
 .on-phone .btn { gap: 0; }
 
