@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "v1.12.1",
-  "published_at": "2026-12-30T05:55:22Z",
+  "published_at": "2026-12-30T06:15:01Z",
   "notes_url": "https://github.com/saadhu-xyz/anton-releases/releases/tag/v1.12.1",
   "min_client_version": "",
   "min_worker_version": "",
@@ -19,23 +19,23 @@
       "size": 33906293
     },
     "macos-arm64": {
-      "version": "v1.12.0",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.0/Anton-arm64.dmg",
-      "sha256": "20bb6f8fc25112cefaf843c2adffba36c7a98dd58644e64ffe244ef9dee58adf",
-      "size": 34859527
+      "version": "v1.12.1",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.1/Anton-arm64.dmg",
+      "sha256": "8388945fbffddf54afb52db953188f5c5f2a5f2cd62bfe5c60e4aa8e08cf3064",
+      "size": 34873040
     },
     "macos-intel": {
-      "version": "v1.12.0",
-      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.0/Anton-x86_64.dmg",
-      "sha256": "a772e3e96fe9b33186f66b1ccc7e08f9a76fd3b06f040a2b266db9567334305d",
-      "size": 37843073
+      "version": "v1.12.1",
+      "url": "https://github.com/saadhu-xyz/anton-releases/releases/download/v1.12.1/Anton-x86_64.dmg",
+      "sha256": "3ae7690efcb9ed6165e2b91edc0ddcc05a372214363a95dc80678cba1aeb27e2",
+      "size": 37850566
     },
     "ios": {
-      "version": "v1.12.0",
+      "version": "v1.12.1",
       "url": "https://testflight.apple.com/join/347ewB39",
-      "sha256": "0588a18f6291d5a573286fa95f7984f7835d915651288f43312558939a8632a3",
-      "size": 49379951,
-      "build": "202612280508",
+      "sha256": "fa823405258e9ff8fce9687b7fe04271d56a8fd8f9af3d9b1963a986d360c5aa",
+      "size": 49382689,
+      "build": "202612300609",
       "export_method": "testflight"
     },
     "linux-desktop-x86": {
